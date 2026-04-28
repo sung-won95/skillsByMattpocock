@@ -1,40 +1,40 @@
-# Writing Agent Briefs
+# 에이전트 브리핑 작성
 
-An agent brief is a structured comment posted on a GitHub issue when it moves to `ready-for-agent`. It is the authoritative specification that an AFK agent will work from. The original issue body and discussion are context — the agent brief is the contract.
+에이전트 브리핑은 GitHub 이슈가 `ready-for-agent`으로 이동될 때 게시되는 구조화된 댓글입니다. AFK 에이전트가 작업할 수 있는 권위 있는 사양입니다. 원래 이슈 본문과 토론은 맥락입니다. 에이전트 브리핑은 계약서입니다.
 
-## Principles
+## 원칙
 
-### Durability over precision
+### 정밀도보다 내구성
 
-The issue may sit in `ready-for-agent` for days or weeks. The codebase will change in the meantime. Write the brief so it stays useful even as files are renamed, moved, or refactored.
+이슈는 며칠 또는 몇 주 동안 `ready-for-agent`에 머물 수 있습니다. 그 동안 코드베이스가 변경됩니다. 파일 이름이 바뀌거나 이동되거나 리팩토링되는 경우에도 유용하게 사용할 수 있도록 개요를 작성하세요.
 
-- **Do** describe interfaces, types, and behavioral contracts
-- **Do** name specific types, function signatures, or config shapes that the agent should look for or modify
-- **Don't** reference file paths — they go stale
-- **Don't** reference line numbers
-- **Don't** assume the current implementation structure will remain the same
+- **Do** 인터페이스, 유형 및 동작 계약을 설명하세요.
+- **Do** 에이전트가 찾거나 수정해야 하는 특정 유형, 기능 서명 또는 구성 형태를 지정하세요.
+- **참조하지 마세요** 파일 경로는 오래되었습니다.
+- **하지 마세요** 줄 번호를 참조하지 마세요.
+- **현재 구현 구조가 동일하게 유지될 것이라고 가정하지 마세요**
 
-### Behavioral, not procedural
+### 절차가 아닌 행동
 
-Describe **what** the system should do, not **how** to implement it. The agent will explore the codebase fresh and make its own implementation decisions.
+시스템을 구현하기 위해 **how**이 아니라 시스템이 수행해야 하는 **what**을 설명하세요. 에이전트는 코드베이스를 새로 탐색하고 자체 구현 결정을 내립니다.
 
-- **Good:** "The `SkillConfig` type should accept an optional `schedule` field of type `CronExpression`"
-- **Bad:** "Open src/types/skill.ts and add a schedule field on line 42"
-- **Good:** "When a user runs `/triage` with no arguments, they should see a summary of issues needing attention"
-- **Bad:** "Add a switch statement in the main handler function"
+- **좋음:** "`SkillConfig` 유형은 `CronExpression` 유형의 선택적 `schedule` 필드를 허용해야 합니다."
+- **나쁨:** "src/types/skill.ts를 열고 42행에 일정 필드를 추가하세요."
+- **좋음:** "사용자가 인수 없이 `/triage`을 실행하면 주의가 필요한 이슈에 대한 요약이 표시됩니다."
+- **나쁨:** "메인 핸들러 함수에 스위치 문을 추가합니다."
 
-### Complete acceptance criteria
+### 완전한 승인 기준
 
-The agent needs to know when it's done. Every agent brief must have concrete, testable acceptance criteria. Each criterion should be independently verifiable.
+에이전트는 작업이 언제 완료되었는지 알아야 합니다. 모든 에이전트 브리핑에는 구체적이고 테스트 가능한 승인 기준이 있어야 합니다. 각 기준은 독립적으로 검증 가능해야 합니다.
 
-- **Good:** "Running `gh issue list --label needs-triage` returns issues that have been through initial classification"
-- **Bad:** "Triage should work correctly"
+- **좋음:** "`gh issue list --label needs-triage`을(를) 실행하면 초기 분류를 거친 이슈가 반환됩니다."
+- **나쁨:** "분류가 올바르게 작동해야 합니다."
 
-### Explicit scope boundaries
+### 명시적인 범위 경계
 
-State what is out of scope. This prevents the agent from gold-plating or making assumptions about adjacent features.
+범위를 벗어나는 내용을 명시하세요. 이렇게 하면 에이전트가 금도금을 하거나 인접한 기능에 대해 가정하는 것을 방지할 수 있습니다.
 
-## Template
+## 템플릿
 
 ```markdown
 ## Agent Brief
@@ -65,9 +65,9 @@ Be specific about edge cases and error conditions.
 - Adjacent feature that might seem related but is separate
 ```
 
-## Examples
+## 예
 
-### Good agent brief (bug)
+### 좋은 에이전트 개요(버그)
 
 ```markdown
 ## Agent Brief
@@ -102,7 +102,7 @@ and append "..." to indicate truncation.
 - Multi-line description support
 ```
 
-### Good agent brief (enhancement)
+### 좋은 에이전트 개요(향상)
 
 ```markdown
 ## Agent Brief
@@ -143,7 +143,7 @@ checked for matches.
 - Bug reports (only enhancement rejections go to `.out-of-scope/`)
 ```
 
-### Bad agent brief
+### 잘못된 에이전트 개요
 
 ```markdown
 ## Agent Brief
@@ -159,10 +159,10 @@ The function around line 150 has the issue.
 - src/types.ts (line 42)
 ```
 
-This is bad because:
-- No category
-- Vague description ("the triage thing is broken")
-- References file paths and line numbers that will go stale
-- No acceptance criteria
-- No scope boundaries
-- No description of current vs desired behavior
+이는 다음과 같은 이유로 좋지 않습니다.
+- 카테고리 없음
+- 모호한 설명("분류 문제가 발생했습니다")
+- 오래될 파일 경로와 줄 번호를 참조합니다.
+- 승인 기준 없음
+- 범위 경계 없음
+- 현재 동작과 원하는 동작에 대한 설명이 없습니다.

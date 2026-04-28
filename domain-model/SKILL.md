@@ -1,22 +1,22 @@
 ---
 name: domain-model
-description: Grilling session that challenges your plan against the existing domain model, sharpens terminology, and updates documentation (CONTEXT.md, ADRs) inline as decisions crystallise. Use when user wants to stress-test a plan against their project's language and documented decisions.
+description: 기존 도메인 모델에 대한 계획에 도전하고, 용어를 다듬고, 결정이 구체화됨에 따라 문서(CONTEXT.md, ADR)를 인라인으로 업데이트하는 그릴 세션입니다. 사용자가 프로젝트 언어 및 문서화된 결정에 대해 계획을 스트레스 테스트하려는 경우에 사용합니다.
 disable-model-invocation: true
 ---
 
-Interview me relentlessly about every aspect of this plan until we reach a shared understanding. Walk down each branch of the design tree, resolving dependencies between decisions one-by-one. For each question, provide your recommended answer.
+우리가 공유된 이해에 도달할 때까지 이 계획의 모든 측면에 대해 끊임없이 저와 인터뷰하십시오. 디자인 트리의 각 분기를 살펴보며 결정 간의 종속성을 하나씩 해결합니다. 각 질문에 대해 권장 답변을 제공하세요.
 
-Ask the questions one at a time, waiting for feedback on each question before continuing.
+계속하기 전에 각 질문에 대한 피드백을 기다리면서 한 번에 하나씩 질문하십시오.
 
-If a question can be answered by exploring the codebase, explore the codebase instead.
+코드베이스를 탐색하여 질문에 대한 답을 얻을 수 있으면 대신 코드베이스를 탐색하십시오.
 
-## Domain awareness
+## 도메인 인식
 
-During codebase exploration, also look for existing documentation:
+코드베이스 탐색 중에 기존 문서도 찾아보세요.
 
-### File structure
+### 파일 구조
 
-Most repos have a single context:
+대부분의 레포지토리에는 단일 컨텍스트가 있습니다.
 
 ```
 /
@@ -28,7 +28,7 @@ Most repos have a single context:
 └── src/
 ```
 
-If a `CONTEXT-MAP.md` exists at the root, the repo has multiple contexts. The map points to where each one lives:
+`CONTEXT-MAP.md`이 루트에 존재하는 경우 레포지토리에 여러 컨텍스트가 있는 것입니다. 지도는 각 사람이 사는 곳을 가리킵니다.
 
 ```
 /
@@ -44,38 +44,38 @@ If a `CONTEXT-MAP.md` exists at the root, the repo has multiple contexts. The ma
 │       └── docs/adr/
 ```
 
-Create files lazily — only when you have something to write. If no `CONTEXT.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed.
+쓸 일이 있을 때만 천천히 파일을 만드세요. `CONTEXT.md`이 없으면 첫 번째 용어가 해결되면 새로 만듭니다. `docs/adr/`이 없으면 첫 번째 ADR이 필요할 때 만듭니다.
 
-## During the session
+## 세션 중
 
-### Challenge against the glossary
+### 용어집에 도전하다
 
-When the user uses a term that conflicts with the existing language in `CONTEXT.md`, call it out immediately. "Your glossary defines 'cancellation' as X, but you seem to mean Y — which is it?"
+사용자가 `CONTEXT.md`의 기존 언어와 충돌하는 용어를 사용하는 경우 즉시 해당 용어를 불러내십시오. "귀하의 용어집에서는 '취소'를 X로 정의하고 있는데 Y를 뜻하는 것 같군요. 그게 무엇인가요?"
 
-### Sharpen fuzzy language
+### 퍼지 언어를 선명하게
 
-When the user uses vague or overloaded terms, propose a precise canonical term. "You're saying 'account' — do you mean the Customer or the User? Those are different things."
+사용자가 모호하거나 과부하된 용어를 사용하는 경우 정확한 표준 용어를 제안하십시오. "'계정'이라고 말씀하셨는데요. 고객을 의미하시나요, 아니면 사용자를 의미하시나요? 둘은 다른 것입니다."
 
-### Discuss concrete scenarios
+### 구체적인 시나리오 논의
 
-When domain relationships are being discussed, stress-test them with specific scenarios. Invent scenarios that probe edge cases and force the user to be precise about the boundaries between concepts.
+도메인 관계에 대해 논의할 때 특정 시나리오를 사용하여 스트레스 테스트를 수행하세요. 극단적인 사례를 조사하고 사용자가 개념 간의 경계를 정확하게 파악하도록 하는 시나리오를 고안합니다.
 
-### Cross-reference with code
+### 코드와의 상호 참조
 
-When the user states how something works, check whether the code agrees. If you find a contradiction, surface it: "Your code cancels entire Orders, but you just said partial cancellation is possible — which is right?"
+사용자가 작동 방식을 설명하면 코드가 일치하는지 확인하세요. 모순되는 점을 발견하면 이를 표면화하십시오. "귀하의 코드는 전체 주문을 취소하는데 방금 부분 취소가 가능하다고 말씀하셨습니다. 무엇이 맞습니까?"
 
-### Update CONTEXT.md inline
+### CONTEXT.md 인라인 업데이트
 
-When a term is resolved, update `CONTEXT.md` right there. Don't batch these up — capture them as they happen. Use the format in [CONTEXT-FORMAT.md](./CONTEXT-FORMAT.md).
+용어가 해결되면 바로 `CONTEXT.md`을(를) 업데이트하세요. 일괄 처리하지 말고 발생하는 대로 캡처하세요. [CONTEXT-FORMAT.md](./CONTEXT-FORMAT.md)의 형식을 사용하세요.
 
-Don't couple `CONTEXT.md` to implementation details. Only include terms that are meaningful to domain experts.
+`CONTEXT.md`을 구현 세부정보에 연결하지 마세요. 도메인 전문가에게 의미 있는 용어만 포함하세요.
 
-### Offer ADRs sparingly
+### ADR을 아껴서 제공
 
-Only offer to create an ADR when all three are true:
+세 가지가 모두 참인 경우에만 ADR 생성을 제안합니다.
 
-1. **Hard to reverse** — the cost of changing your mind later is meaningful
-2. **Surprising without context** — a future reader will wonder "why did they do it this way?"
-3. **The result of a real trade-off** — there were genuine alternatives and you picked one for specific reasons
+1. **되돌리기 어려움** — 나중에 마음을 바꾸는 데 드는 비용은 의미가 있습니다.
+2. **맥락 없이도 놀랍습니다** — 미래의 독자는 "왜 이런 식으로 했지?"라고 궁금해할 것입니다.
+3. **실제 절충의 결과** — 진정한 대안이 있었고 특정 이유로 하나를 선택했습니다.
 
-If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](./ADR-FORMAT.md).
+세 가지 중 하나라도 누락된 경우 ADR을 건너뜁니다. [ADR-FORMAT.md](./ADR-FORMAT.md)의 형식을 사용하세요.

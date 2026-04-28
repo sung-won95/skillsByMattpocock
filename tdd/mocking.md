@@ -1,25 +1,25 @@
-# When to Mock
+# 조롱할 때
 
-Mock at **system boundaries** only:
+**시스템 경계**에서만 mock:
 
-- External APIs (payment, email, etc.)
-- Databases (sometimes - prefer test DB)
-- Time/randomness
-- File system (sometimes)
+- 외부 API(결제, 이메일 등)
+- 데이터베이스(때때로 - 테스트 DB를 선호함)
+- 시간/임의성
+- 파일 시스템(때때로)
 
-Don't mock:
+조롱하지 마세요:
 
-- Your own classes/modules
-- Internal collaborators
-- Anything you control
+- 자신만의 클래스/모듈
+- 내부 협력자
+- 당신이 통제하는 모든 것
 
-## Designing for Mockability
+## mock 가능성을 위한 설계
 
-At system boundaries, design interfaces that are easy to mock:
+시스템 경계에서 모방하기 쉬운 인터페이스를 설계하십시오.
 
-**1. Use dependency injection**
+**1. 종속성 주입 사용**
 
-Pass external dependencies in rather than creating them internally:
+내부적으로 생성하는 대신 외부 종속성을 전달합니다.
 
 ```typescript
 // Easy to mock
@@ -34,9 +34,9 @@ function processPayment(order) {
 }
 ```
 
-**2. Prefer SDK-style interfaces over generic fetchers**
+**2. 일반 가져오기 도구보다 SDK 스타일 인터페이스를 선호합니다**
 
-Create specific functions for each external operation instead of one generic function with conditional logic:
+조건부 논리를 사용하여 하나의 일반 함수 대신 각 외부 작업에 대한 특정 함수를 만듭니다.
 
 ```typescript
 // GOOD: Each function is independently mockable
@@ -52,8 +52,8 @@ const api = {
 };
 ```
 
-The SDK approach means:
-- Each mock returns one specific shape
-- No conditional logic in test setup
-- Easier to see which endpoints a test exercises
-- Type safety per endpoint
+SDK 접근 방식의 의미는 다음과 같습니다.
+- 각 mock는 하나의 특정 모양을 반환합니다.
+- 테스트 설정에 조건부 논리가 없습니다.
+- 테스트가 실행되는 엔드포인트를 더 쉽게 확인할 수 있습니다.
+- 엔드포인트별 유형 안전성

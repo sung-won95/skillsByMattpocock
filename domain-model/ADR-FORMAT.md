@@ -1,10 +1,10 @@
-# ADR Format
+# ADR 형식
 
-ADRs live in `docs/adr/` and use sequential numbering: `0001-slug.md`, `0002-slug.md`, etc.
+ADR은 `docs/adr/`에 위치하며 `0001-slug.md`, `0002-slug.md` 등의 일련 번호를 사용합니다.
 
-Create the `docs/adr/` directory lazily — only when the first ADR is needed.
+`docs/adr/` 디렉터리를 느리게 생성합니다 — 첫 번째 ADR이 필요한 경우에만.
 
-## Template
+## 템플릿
 
 ```md
 # {Short title of the decision}
@@ -12,36 +12,36 @@ Create the `docs/adr/` directory lazily — only when the first ADR is needed.
 {1-3 sentences: what's the context, what did we decide, and why.}
 ```
 
-That's it. An ADR can be a single paragraph. The value is in recording *that* a decision was made and *why* — not in filling out sections.
+그게 다야. ADR은 단일 단락일 수 있습니다. 가치는 섹션을 작성하는 데 있는 것이 아니라 결정이 내려진 *내용*과 *이유*를 기록하는 데 있습니다.
 
-## Optional sections
+## 선택 섹션
 
-Only include these when they add genuine value. Most ADRs won't need them.
+진정한 가치를 더할 때만 이를 포함하세요. 대부분의 ADR에는 필요하지 않습니다.
 
-- **Status** frontmatter (`proposed | accepted | deprecated | superseded by ADR-NNNN`) — useful when decisions are revisited
-- **Considered Options** — only when the rejected alternatives are worth remembering
-- **Consequences** — only when non-obvious downstream effects need to be called out
+- **상태** 머리말(`proposed | accepted | deprecated | superseded by ADR-NNNN`) — 결정을 다시 검토할 때 유용합니다.
+- **고려된 옵션** - 거부된 대안을 기억할 가치가 있는 경우에만
+- **결과** - 명확하지 않은 다운스트림 효과를 호출해야 하는 경우에만
 
-## Numbering
+## 번호 매기기
 
-Scan `docs/adr/` for the highest existing number and increment by one.
+`docs/adr/`을(를) 스캔하여 기존 숫자 중 가장 높은 숫자를 찾아 1씩 증가시킵니다.
 
-## When to offer an ADR
+## ADR을 제공해야 하는 경우
 
-All three of these must be true:
+다음 세 가지가 모두 충족되어야 합니다.
 
-1. **Hard to reverse** — the cost of changing your mind later is meaningful
-2. **Surprising without context** — a future reader will look at the code and wonder "why on earth did they do it this way?"
-3. **The result of a real trade-off** — there were genuine alternatives and you picked one for specific reasons
+1. **되돌리기 어려움** — 나중에 마음을 바꾸는 데 드는 비용은 의미가 있습니다.
+2. **문맥 없이도 놀랍습니다** — 미래의 독자는 코드를 보고 "도대체 왜 이런 식으로 만들었지?"라고 궁금해할 것입니다.
+3. **실제 절충의 결과** — 진정한 대안이 있었고 특정 이유로 하나를 선택했습니다.
 
-If a decision is easy to reverse, skip it — you'll just reverse it. If it's not surprising, nobody will wonder why. If there was no real alternative, there's nothing to record beyond "we did the obvious thing."
+결정을 취소하기 쉽다면 건너뛰세요. 그냥 취소하면 됩니다. 놀라운 일이 아니라면 누구도 그 이유를 궁금해하지 않을 것입니다. 실질적인 대안이 없다면 "우리는 당연한 일을 했다"는 것 외에는 기록할 것이 없습니다.
 
-### What qualifies
+### 무엇이 자격이 있는가
 
-- **Architectural shape.** "We're using a monorepo." "The write model is event-sourced, the read model is projected into Postgres."
-- **Integration patterns between contexts.** "Ordering and Billing communicate via domain events, not synchronous HTTP."
-- **Technology choices that carry lock-in.** Database, message bus, auth provider, deployment target. Not every library — just the ones that would take a quarter to swap out.
-- **Boundary and scope decisions.** "Customer data is owned by the Customer context; other contexts reference it by ID only." The explicit no-s are as valuable as the yes-s.
-- **Deliberate deviations from the obvious path.** "We're using manual SQL instead of an ORM because X." Anything where a reasonable reader would assume the opposite. These stop the next engineer from "fixing" something that was deliberate.
-- **Constraints not visible in the code.** "We can't use AWS because of compliance requirements." "Response times must be under 200ms because of the partner API contract."
-- **Rejected alternatives when the rejection is non-obvious.** If you considered GraphQL and picked REST for subtle reasons, record it — otherwise someone will suggest GraphQL again in six months.
+- **건축 형태.** "우리는 모노레포를 사용하고 있습니다." "쓰기 모델은 이벤트 소스이고 읽기 모델은 Postgres에 프로젝션됩니다."
+- **컨텍스트 간 통합 패턴.** "주문 및 청구는 동기식 HTTP가 아닌 도메인 이벤트를 통해 통신합니다."
+- **고정 기능이 있는 기술 선택.** 데이터베이스, 메시지 버스, 인증 공급자, 배포 대상. 모든 도서관이 아니라 교체하는 데 1/4이 걸리는 도서관만 해당됩니다.
+- **경계 및 범위 결정.** "고객 데이터는 고객 컨텍스트의 소유입니다. 다른 컨텍스트에서는 ID로만 참조합니다." 명시적인 '아니오'는 '예'만큼 가치가 있습니다.
+- **명백한 경로에서 의도적으로 벗어났습니다.** "우리는 X 때문에 ORM 대신 수동 SQL을 사용하고 있습니다." 합리적인 독자가 그 반대를 가정하는 모든 것. 이는 다음 엔지니어가 고의적으로 뭔가를 "수정"하는 것을 방지합니다.
+- **코드에 제약 조건이 표시되지 않습니다.** "규정 준수 요구 사항 때문에 AWS를 사용할 수 없습니다." "파트너 API 계약으로 인해 응답 시간은 200ms 미만이어야 합니다."
+- **거절이 명백하지 않은 경우 대안을 거부합니다.** GraphQL을 고려하고 미묘한 이유로 REST를 선택한 경우 기록해 두십시오. 그렇지 않으면 누군가 6개월 후에 GraphQL을 다시 제안할 것입니다.

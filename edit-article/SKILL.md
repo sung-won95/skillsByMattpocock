@@ -1,14 +1,14 @@
 ---
 name: edit-article
-description: Edit and improve articles by restructuring sections, improving clarity, and tightening prose. Use when user wants to edit, revise, or improve an article draft.
+description: 섹션을 재구성하고, 명확성을 높이고, 문장을 탄탄하게 만들어 기사를 편집하고 개선하세요. 사용자가 기사 초안을 편집, 수정 또는 개선하려고 할 때 사용합니다.
 ---
 
-1. First, divide the article into sections based on its headings. Think about the main points you want to make during those sections.
+1. 먼저, 제목에 따라 기사를 섹션으로 나눕니다. 해당 섹션에서 만들고 싶은 주요 사항에 대해 생각해 보세요.
 
-Consider that information is a directed acyclic graph, and that pieces of information can depend on other pieces of information. Make sure that the order of the sections and their contents respects these dependencies.
+정보는 방향성 비순환 그래프이고 정보는 다른 정보에 따라 달라질 수 있다는 점을 고려하세요. 섹션과 해당 콘텐츠의 순서가 이러한 종속성을 준수하는지 확인하세요.
 
-Confirm the sections with the user.
+사용자에게 해당 섹션을 확인하세요.
 
-2. For each section:
+2. 각 섹션에 대해:
 
-2a. Rewrite the section to improve clarity, coherence, and flow. Use maximum 240 characters per paragraph.
+2a. 명확성, 일관성 및 흐름을 개선하기 위해 섹션을 다시 작성하세요. 단락당 최대 240자를 사용하세요.

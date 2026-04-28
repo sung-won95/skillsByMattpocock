@@ -1,102 +1,102 @@
 ---
 name: triage-issue
-description: Triage a bug or issue by exploring the codebase to find root cause, then create a GitHub issue with a TDD-based fix plan. Use when user reports a bug, wants to file an issue, mentions "triage", or wants to investigate and plan a fix for a problem.
+description: 코드베이스를 탐색하여 근본 원인을 찾아 버그나 이슈를 분류한 다음 TDD 기반 수정 계획으로 GitHub 이슈를 생성하세요. 사용자가 버그를 보고하거나, 이슈를 신고하거나, '분류'를 언급하거나, 이슈를 조사하고 해결 방법을 계획하려는 경우에 사용하세요.
 ---
 
-# Triage Issue
+# 분류 문제
 
-Investigate a reported problem, find its root cause, and create a GitHub issue with a TDD fix plan. This is a mostly hands-off workflow - minimize questions to the user.
+보고된 이슈를 조사하고, 근본 원인을 찾고, TDD 수정 계획을 사용하여 GitHub 이슈를 생성하세요. 이는 대부분 수동 작업 흐름이므로 사용자에게 묻는 질문을 최소화합니다.
 
-## Process
+## 프로세스
 
-### 1. Capture the problem
+### 1. 문제 포착
 
-Get a brief description of the issue from the user. If they haven't provided one, ask ONE question: "What's the problem you're seeing?"
+사용자로부터 문제에 대한 간략한 설명을 받습니다. 제공하지 않은 경우 한 가지 질문을 하십시오. "지금 보고 있는 문제가 무엇입니까?"
 
-Do NOT ask follow-up questions yet. Start investigating immediately.
+아직 후속 질문을 하지 마세요. 즉시 조사를 시작하세요.
 
-### 2. Explore and diagnose
+### 2. 탐색 및 진단
 
-Use the Agent tool with subagent_type=Explore to deeply investigate the codebase. Your goal is to find:
+코드베이스를 심층적으로 조사하려면 subagent_type=Explore와 함께 에이전트 도구를 사용하십시오. 당신의 목표는 다음을 찾는 것입니다:
 
-- **Where** the bug manifests (entry points, UI, API responses)
-- **What** code path is involved (trace the flow)
-- **Why** it fails (the root cause, not just the symptom)
-- **What** related code exists (similar patterns, tests, adjacent modules)
+- **버그가 나타나는 위치**(진입점, UI, API 응답)
+- **어떤** 코드 경로가 관련되어 있는지(흐름 추적)
+- **이유** 실패하는 이유(단순한 증상이 아닌 근본 원인)
+- **무엇** 관련 코드가 존재합니까(유사한 패턴, 테스트, 인접 모듈)
 
-Look at:
-- Related source files and their dependencies
-- Existing tests (what's tested, what's missing)
-- Recent changes to affected files (`git log` on relevant files)
-- Error handling in the code path
-- Similar patterns elsewhere in the codebase that work correctly
+보세요:
+- 관련 소스 파일 및 해당 종속성
+- 기존 테스트(테스트한 내용, 누락된 내용)
+- 영향을 받은 파일의 최근 변경 사항(관련 파일의 `git log`)
+- 코드 경로의 오류 처리
+- 코드베이스의 다른 곳에서도 올바르게 작동하는 유사한 패턴
 
-### 3. Identify the fix approach
+### 3. 수정 접근 방식 식별
 
-Based on your investigation, determine:
+조사 내용을 바탕으로 다음을 결정합니다.
 
-- The minimal change needed to fix the root cause
-- Which modules/interfaces are affected
-- What behaviors need to be verified via tests
-- Whether this is a regression, missing feature, or design flaw
+- 근본 원인을 해결하는 데 필요한 최소한의 변경
+- 영향을 받는 모듈/인터페이스
+- 테스트를 통해 검증해야 할 동작
+- 이것이 회귀인지, 기능 누락인지, 설계 결함인지 여부
 
-### 4. Design TDD fix plan
+### 4. TDD 수정 계획 설계
 
-Create a concrete, ordered list of RED-GREEN cycles. Each cycle is one vertical slice:
+RED-GREEN 주기의 구체적이고 순서가 지정된 목록을 만듭니다. 각 주기는 하나의 수직 슬라이스입니다.
 
-- **RED**: Describe a specific test that captures the broken/missing behavior
-- **GREEN**: Describe the minimal code change to make that test pass
+- **RED**: 손상되거나 누락된 동작을 포착하는 특정 테스트를 설명합니다.
+- **GREEN**: 해당 테스트를 통과하기 위한 최소한의 코드 변경을 설명합니다.
 
-Rules:
-- Tests verify behavior through public interfaces, not implementation details
-- One test at a time, vertical slices (NOT all tests first, then all code)
-- Each test should survive internal refactors
-- Include a final refactor step if needed
-- **Durability**: Only suggest fixes that would survive radical codebase changes. Describe behaviors and contracts, not internal structure. Tests assert on observable outcomes (API responses, UI state, user-visible effects), not internal state. A good suggestion reads like a spec; a bad one reads like a diff.
+규칙:
+- 테스트는 구현 세부 사항이 아닌 공개 인터페이스를 통해 동작을 확인합니다.
+- 한 번에 하나의 테스트, 수직 슬라이스(모든 테스트를 먼저 수행한 다음 모든 코드를 수행하는 것이 아님)
+- 각 테스트는 내부 리팩터링 후에도 살아남아야 합니다.
+- 필요한 경우 최종 리팩터링 단계를 포함하세요.
+- **내구성**: 급진적인 코드베이스 변경에도 살아남을 수 있는 수정 사항만 제안합니다. 내부 구조가 아닌 행동과 계약을 설명합니다. 테스트는 내부 상태가 아닌 관찰 가능한 결과(API 응답, UI 상태, 사용자에게 표시되는 효과)를 주장합니다. 좋은 제안은 사양처럼 읽혀집니다. 나쁜 것은 diff처럼 읽힌다.
 
-### 5. Create the GitHub issue
+### 5. GitHub 이슈 생성
 
-Create a GitHub issue using `gh issue create` with the template below. Do NOT ask the user to review before creating - just create it and share the URL.
+아래 템플릿과 함께 `gh issue create`을 사용하여 GitHub 이슈를 생성하세요. 만들기 전에 사용자에게 검토를 요청하지 마세요. 그냥 만들고 URL을 공유하세요.
 
 <issue-template>
 
-## Problem
+## 문제
 
-A clear description of the bug or issue, including:
-- What happens (actual behavior)
-- What should happen (expected behavior)
-- How to reproduce (if applicable)
+다음을 포함하여 버그나 이슈에 대한 명확한 설명:
+- 무슨 일이 일어나는가(실제 행동)
+- 무슨 일이 일어나야 하는가(예상되는 동작)
+- 재현 방법(해당하는 경우)
 
-## Root Cause Analysis
+## 근본 원인 분석
 
-Describe what you found during investigation:
-- The code path involved
-- Why the current code fails
-- Any contributing factors
+조사 중에 발견한 내용을 설명하십시오.
+- 관련된 코드 경로
+- 현재 코드가 실패하는 이유
+- 기여 요인
 
-Do NOT include specific file paths, line numbers, or implementation details that couple to current code layout. Describe modules, behaviors, and contracts instead. The issue should remain useful even after major refactors.
+현재 코드 레이아웃과 연결되는 특정 파일 경로, 줄 번호 또는 구현 세부 정보를 포함하지 마십시오. 대신 모듈, 동작 및 계약을 설명하십시오. 이 문제는 대규모 리팩터링 후에도 여전히 유용할 것입니다.
 
-## TDD Fix Plan
+## TDD 수정 계획
 
-A numbered list of RED-GREEN cycles:
+RED-GREEN 주기의 번호가 매겨진 목록:
 
-1. **RED**: Write a test that [describes expected behavior]
-   **GREEN**: [Minimal change to make it pass]
+1. **RED**: [예상되는 동작을 설명]하는 테스트 작성
+   **GREEN**: [통과를 위한 최소한의 변경]
 
-2. **RED**: Write a test that [describes next behavior]
-   **GREEN**: [Minimal change to make it pass]
+2. **RED**: [다음 동작을 설명하는] 테스트 작성
+   **GREEN**: [통과를 위한 최소한의 변경]
 
 ...
 
-**REFACTOR**: [Any cleanup needed after all tests pass]
+**리팩터**: [모든 테스트를 통과한 후 정리가 필요함]
 
-## Acceptance Criteria
+## 수락 기준
 
-- [ ] Criterion 1
-- [ ] Criterion 2
-- [ ] All new tests pass
-- [ ] Existing tests still pass
+- [ ] 기준 1
+- [ ] 기준 2
+- [ ] 모든 새로운 테스트 통과
+- [ ] 기존 테스트는 여전히 통과
 
 </issue-template>
 
-After creating the issue, print the issue URL and a one-line summary of the root cause.
+문제를 생성한 후 문제 URL과 근본 원인에 대한 한 줄 요약을 인쇄합니다.

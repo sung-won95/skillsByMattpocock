@@ -1,10 +1,10 @@
-# Refactor Candidates
+# 리팩터링 후보
 
-After TDD cycle, look for:
+TDD 주기 후에 다음을 찾으십시오.
 
-- **Duplication** → Extract function/class
-- **Long methods** → Break into private helpers (keep tests on public interface)
-- **Shallow modules** → Combine or deepen
-- **Feature envy** → Move logic to where data lives
-- **Primitive obsession** → Introduce value objects
-- **Existing code** the new code reveals as problematic
+- **중복** → 함수/클래스 추출
+- **긴 방법** → 개인 도우미로 침입(공용 인터페이스에서 테스트 유지)
+- **섈로우 모듈** → 결합 또는 심화
+- **기능 부러움** → 데이터가 있는 곳으로 논리 이동
+- **원시적 집착** → 가치대상 도입
+- **기존 코드** 새 코드에서 문제가 있는 것으로 나타남

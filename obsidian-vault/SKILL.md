@@ -1,31 +1,31 @@
 ---
 name: obsidian-vault
-description: Search, create, and manage notes in the Obsidian vault with wikilinks and index notes. Use when user wants to find, create, or organize notes in Obsidian.
+description: 위키링크와 색인 노트를 사용하여 Obsidian Vault에서 노트를 검색, 생성 및 관리하세요. 사용자가 Obsidian에서 메모를 찾고, 만들고, 정리하려고 할 때 사용합니다.
 ---
 
-# Obsidian Vault
+# 흑요석 금고
 
-## Vault location
+## 금고 위치
 
 `/mnt/d/Obsidian Vault/AI Research/`
 
-Mostly flat at root level.
+대부분 뿌리 수준에서 편평합니다.
 
-## Naming conventions
+## 명명 규칙
 
-- **Index notes**: aggregate related topics (e.g., `Ralph Wiggum Index.md`, `Skills Index.md`, `RAG Index.md`)
-- **Title case** for all note names
-- No folders for organization - use links and index notes instead
+- **색인 참고사항**: 관련 주제 집계(예: `Ralph Wiggum Index.md`, `Skills Index.md`, `RAG Index.md`)
+- **모든 음표 이름의 제목 케이스**
+- 조직용 폴더가 없습니다. 대신 링크와 색인 메모를 사용하세요.
 
-## Linking
+## 연결
 
-- Use Obsidian `[[wikilinks]]` syntax: `[[Note Title]]`
-- Notes link to dependencies/related notes at the bottom
-- Index notes are just lists of `[[wikilinks]]`
+- 흑요석 `[[wikilinks]]` 구문 사용: `[[Note Title]]`
+- 하단의 종속성/관련 메모에 대한 메모 링크
+- 색인 메모는 `[[wikilinks]]`의 목록일 뿐입니다.
 
-## Workflows
+## 워크플로
 
-### Search for notes
+### 메모 검색
 
 ```bash
 # Search by filename
@@ -35,24 +35,24 @@ find "/mnt/d/Obsidian Vault/AI Research/" -name "*.md" | grep -i "keyword"
 grep -rl "keyword" "/mnt/d/Obsidian Vault/AI Research/" --include="*.md"
 ```
 
-Or use Grep/Glob tools directly on the vault path.
+또는 Vault 경로에서 직접 Grep/Glob 도구를 사용하세요.
 
-### Create a new note
+### 새 메모 만들기
 
-1. Use **Title Case** for filename
-2. Write content as a unit of learning (per vault rules)
-3. Add `[[wikilinks]]` to related notes at the bottom
-4. If part of a numbered sequence, use the hierarchical numbering scheme
+1. 파일 이름에는 **제목 대소문자**를 사용하세요.
+2. 학습 단위로 콘텐츠 작성(볼트 규칙에 따라)
+3. 하단의 관련 메모에 `[[wikilinks]]`을 추가하세요.
+4. 번호가 매겨진 시퀀스의 일부인 경우 계층적 번호 매기기 체계를 사용하세요.
 
-### Find related notes
+### 관련 노트 찾기
 
-Search for `[[Note Title]]` across the vault to find backlinks:
+백링크를 찾으려면 레포지토리 전체에서 `[[Note Title]]`을 검색하세요.
 
 ```bash
 grep -rl "\\[\\[Note Title\\]\\]" "/mnt/d/Obsidian Vault/AI Research/"
 ```
 
-### Find index notes
+### 색인 노트 찾기
 
 ```bash
 find "/mnt/d/Obsidian Vault/AI Research/" -name "*Index*"

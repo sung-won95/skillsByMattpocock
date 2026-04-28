@@ -1,79 +1,79 @@
 ---
 name: to-issues
-description: Break a plan, spec, or PRD into independently-grabbable GitHub issues using tracer-bullet vertical slices. Use when user wants to convert a plan into issues, create implementation tickets, or break down work into issues.
+description: 트레이서 불릿 수직 슬라이스를 사용하여 계획, 사양 또는 PRD를 독립적으로 파악할 수 있는 GitHub 이슈로 나눕니다. 사용자가 계획을 이슈로 변환하거나, 구현 티켓을 생성하거나, 작업을 이슈로 분류하려는 경우에 사용합니다.
 ---
 
-# To Issues
+# 문제에
 
-Break a plan into independently-grabbable GitHub issues using vertical slices (tracer bullets).
+수직 슬라이스(트레이서 불릿)을 사용하여 계획을 독립적으로 잡을 수 있는 GitHub 이슈로 나눕니다.
 
-## Process
+## 프로세스
 
-### 1. Gather context
+### 1. 맥락 수집
 
-Work from whatever is already in the conversation context. If the user passes a GitHub issue number or URL as an argument, fetch it with `gh issue view <number>` (with comments).
+이미 대화 맥락에 있는 모든 것에서 작업하세요. 사용자가 GitHub 이슈 번호나 URL을 인수로 전달하는 경우 `gh issue view <number>`(설명 포함)을 사용하여 가져옵니다.
 
-### 2. Explore the codebase (optional)
+### 2. 코드베이스 탐색(선택 사항)
 
-If you have not already explored the codebase, do so to understand the current state of the code.
+아직 코드베이스를 탐색하지 않았다면 코드베이스를 탐색하여 코드의 현재 상태를 이해하십시오.
 
-### 3. Draft vertical slices
+### 3. 수직 슬라이스 초안
 
-Break the plan into **tracer bullet** issues. Each issue is a thin vertical slice that cuts through ALL integration layers end-to-end, NOT a horizontal slice of one layer.
+계획을 **트레이서 불릿** 문제로 나누세요. 각 문제는 한 레이어의 수평 슬라이스가 아닌 모든 통합 레이어를 엔드 투 엔드로 자르는 얇은 수직 슬라이스입니다.
 
-Slices may be 'HITL' or 'AFK'. HITL slices require human interaction, such as an architectural decision or a design review. AFK slices can be implemented and merged without human interaction. Prefer AFK over HITL where possible.
+슬라이스는 'HITL' 또는 'AFK'일 수 있습니다. HITL 슬라이스에는 아키텍처 결정이나 디자인 검토와 같은 사람의 상호 작용이 필요합니다. AFK 슬라이스는 사람의 개입 없이 구현되고 병합될 수 있습니다. 가능하다면 HITL보다 AFK를 선호하세요.
 
 <vertical-slice-rules>
-- Each slice delivers a narrow but COMPLETE path through every layer (schema, API, UI, tests)
-- A completed slice is demoable or verifiable on its own
-- Prefer many thin slices over few thick ones
+- 각 슬라이스는 모든 계층(스키마, API, UI, 테스트)을 통해 좁지만 완전한 경로를 제공합니다.
+- 완성된 슬라이스는 자체적으로 데모 가능하거나 검증 가능합니다.
+- 몇 개의 두꺼운 조각보다 얇은 조각을 많이 선호합니다.
 </vertical-slice-rules>
 
-### 4. Quiz the user
+### 4. 사용자에게 퀴즈를 낸다
 
-Present the proposed breakdown as a numbered list. For each slice, show:
+제안된 분류를 번호가 매겨진 목록으로 제시합니다. 각 조각에 대해 다음을 표시합니다.
 
-- **Title**: short descriptive name
-- **Type**: HITL / AFK
-- **Blocked by**: which other slices (if any) must complete first
-- **User stories covered**: which user stories this addresses (if the source material has them)
+- **제목**: 설명이 포함된 짧은 이름
+- **유형**: HITL / AFK
+- **차단 대상**: 먼저 완료해야 하는 다른 조각(있는 경우)
+- **다루어진 사용자 스토리**: 이 사용자 스토리가 다루는 사용자 스토리(원본 자료에 해당 스토리가 있는 경우)
 
-Ask the user:
+사용자에게 다음과 같이 질문하세요.
 
-- Does the granularity feel right? (too coarse / too fine)
-- Are the dependency relationships correct?
-- Should any slices be merged or split further?
-- Are the correct slices marked as HITL and AFK?
+- 세밀함이 제대로 느껴지나요? (너무 거칠다 / 너무 미세하다)
+- 종속 관계가 올바른가요?
+- 슬라이스를 병합하거나 추가로 분할해야 합니까?
+- 올바른 슬라이스가 HITL 및 AFK로 표시되어 있습니까?
 
-Iterate until the user approves the breakdown.
+사용자가 분석을 승인할 때까지 반복합니다.
 
-### 5. Create the GitHub issues
+### 5. GitHub 이슈 생성
 
-For each approved slice, create a GitHub issue using `gh issue create`. Use the issue body template below.
+승인된 각 조각에 대해 `gh issue create`을 사용하여 GitHub 이슈를 생성합니다. 아래의 이슈 본문 템플릿을 사용하세요.
 
-Create issues in dependency order (blockers first) so you can reference real issue numbers in the "Blocked by" field.
+"차단 대상" 필드에서 실제 이슈 번호를 참조할 수 있도록 종속성 순서(차단 항목부터)로 문제를 생성하세요.
 
 <issue-template>
-## Parent
+## 상위
 
-#<parent-issue-number> (if the source was a GitHub issue, otherwise omit this section)
+#<parent-issue-number> (소스가 GitHub 이슈인 경우, 그렇지 않으면 이 섹션을 생략하세요)
 
-## What to build
+## 무엇을 구축할 것인가
 
-A concise description of this vertical slice. Describe the end-to-end behavior, not layer-by-layer implementation.
+이 수직 슬라이스에 대한 간결한 설명입니다. 레이어별 구현이 아닌 엔드투엔드 동작을 설명합니다.
 
-## Acceptance criteria
+## 합격 기준
 
-- [ ] Criterion 1
-- [ ] Criterion 2
-- [ ] Criterion 3
+- [ ] 기준 1
+- [ ] 기준 2
+- [ ] 기준 3
 
-## Blocked by
+## 차단한 사람
 
-- Blocked by #<issue-number> (if any)
+- #<이슈 번호>에 의해 차단됨(있는 경우)
 
-Or "None - can start immediately" if no blockers.
+또는 차단기가 없으면 "없음 - 즉시 시작할 수 있습니다".
 
 </issue-template>
 
-Do NOT close or modify any parent issue.
+상위 이슈를 닫거나 수정하지 마세요.

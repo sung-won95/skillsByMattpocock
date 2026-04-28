@@ -1,37 +1,37 @@
-# Deepening
+# 심화
 
-How to deepen a cluster of shallow modules safely, given its dependencies. Assumes the vocabulary in [LANGUAGE.md](LANGUAGE.md) — **module**, **interface**, **seam**, **adapter**.
+종속성을 고려하여 섈로우 모듈 클러스터를 안전하게 심화시키는 방법 [LANGUAGE.md](LANGUAGE.md) — **module**, **interface**, **seam**, **adapter**의 어휘를 가정합니다.
 
-## Dependency categories
+## 종속성 카테고리
 
-When assessing a candidate for deepening, classify its dependencies. The category determines how the deepened module is tested across its seam.
+심화 후보를 평가할 때 종속성을 분류합니다. 카테고리는 심화 모듈이 이음새 전체에서 테스트되는 방법을 결정합니다.
 
-### 1. In-process
+### 1. 진행중
 
-Pure computation, in-memory state, no I/O. Always deepenable — merge the modules and test through the new interface directly. No adapter needed.
+순수 계산, 메모리 내 상태, I/O 없음. 항상 심화 가능 - 모듈을 병합하고 새 인터페이스를 통해 직접 테스트합니다. 어댑터가 필요하지 않습니다.
 
-### 2. Local-substitutable
+### 2. 지역 대체 가능
 
-Dependencies that have local test stand-ins (PGLite for Postgres, in-memory filesystem). Deepenable if the stand-in exists. The deepened module is tested with the stand-in running in the test suite. The seam is internal; no port at the module's external interface.
+로컬 테스트 대체 기능(Postgres용 PGLite, 인메모리 파일 시스템)이 있는 종속성. 대역이 존재하는 경우 심화합니다. 딥 모듈은 테스트 스위트에서 실행되는 대체 모듈로 테스트됩니다. 솔기는 내부에 있습니다. 모듈의 외부 인터페이스에 포트가 없습니다.
 
-### 3. Remote but owned (Ports & Adapters)
+### 3. 원격이지만 소유됨(포트 및 어댑터)
 
-Your own services across a network boundary (microservices, internal APIs). Define a **port** (interface) at the seam. The deep module owns the logic; the transport is injected as an **adapter**. Tests use an in-memory adapter. Production uses an HTTP/gRPC/queue adapter.
+네트워크 경계를 넘어선 자체 서비스(마이크로서비스, 내부 API) 솔기에 **port**(인터페이스)를 정의합니다. 딥 모듈은 로직을 소유합니다. 전송은 **adapter**로 주입됩니다. 테스트에서는 메모리 내 어댑터를 사용합니다. 프로덕션에서는 HTTP/gRPC/큐 어댑터를 사용합니다.
 
-Recommendation shape: *"Define a port at the seam, implement an HTTP adapter for production and an in-memory adapter for testing, so the logic sits in one deep module even though it's deployed across a network."*
+권장 형태: *"이음새에 포트를 정의하고, 프로덕션용 HTTP 어댑터와 테스트용 인메모리 어댑터를 구현하여 로직이 네트워크 전체에 배포되더라도 하나의 딥 모듈에 위치하도록 합니다."*
 
-### 4. True external (Mock)
+### 4. 진정한 외형(mock)
 
-Third-party services (Stripe, Twilio, etc.) you don't control. The deepened module takes the external dependency as an injected port; tests provide a mock adapter.
+귀하가 통제할 수 없는 타사 서비스(Stripe, Twilio 등). 딥 모듈은 외부 종속성을 주입된 포트로 사용합니다. 테스트는 mock 어댑터를 제공합니다.
 
-## Seam discipline
+## 솔기 규율
 
-- **One adapter means a hypothetical seam. Two adapters means a real one.** Don't introduce a port unless at least two adapters are justified (typically production + test). A single-adapter seam is just indirection.
-- **Internal seams vs external seams.** A deep module can have internal seams (private to its implementation, used by its own tests) as well as the external seam at its interface. Don't expose internal seams through the interface just because tests use them.
+- **어댑터 1개는 가상의 솔기를 의미합니다. 두 개의 어댑터는 실제 어댑터를 의미합니다.** 최소 두 개의 어댑터가 정당화되지 않는 한(일반적으로 프로덕션 + 테스트) 포트를 도입하지 마십시오. 단일 어댑터 이음새는 단지 간접적인 것입니다.
+- **내부 이음새와 외부 이음새.** 딥 모듈에는 내부 이음새(구현 전용, 자체 테스트에서 사용됨)와 인터페이스의 외부 이음새가 있을 수 있습니다. 테스트에서 사용한다고 해서 인터페이스를 통해 내부 이음새를 노출하지 마세요.
 
-## Testing strategy: replace, don't layer
+## 테스트 전략: 교체, 계층화하지 않음
 
-- Old unit tests on shallow modules become waste once tests at the deepened module's interface exist — delete them.
-- Write new tests at the deepened module's interface. The **interface is the test surface**.
-- Tests assert on observable outcomes through the interface, not internal state.
-- Tests should survive internal refactors — they describe behaviour, not implementation. If a test has to change when the implementation changes, it's testing past the interface.
+- 섈로우 모듈에 대한 오래된 단위 테스트는 심화 모듈의 인터페이스 테스트가 존재하면 낭비가 됩니다. 삭제하세요.
+- 딥 모듈의 인터페이스에서 새로운 테스트를 작성합니다. **인터페이스는 테스트 표면**입니다.
+- 테스트는 내부 상태가 아닌 인터페이스를 통해 관찰 가능한 결과를 주장합니다.
+- 테스트는 내부 리팩터링 후에도 살아남아야 합니다. 테스트는 구현이 아닌 동작을 설명합니다. 구현이 변경될 때 테스트도 변경되어야 한다면 인터페이스를 지나서 테스트하는 것입니다.

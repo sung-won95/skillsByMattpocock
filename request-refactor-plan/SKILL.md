@@ -1,68 +1,68 @@
 ---
 name: request-refactor-plan
-description: Create a detailed refactor plan with tiny commits via user interview, then file it as a GitHub issue. Use when user wants to plan a refactor, create a refactoring RFC, or break a refactor into safe incremental steps.
+description: 사용자 인터뷰를 통해 작은 커밋으로 상세한 리팩터링 계획을 만든 다음 GitHub 이슈로 제출하세요. 사용자가 리팩터링을 계획하거나, 리팩터링 RFC를 생성하거나, 리팩터링을 안전한 증분 단계로 나누고 싶을 때 사용합니다.
 ---
 
-This skill will be invoked when the user wants to create a refactor request. You should go through the steps below. You may skip steps if you don't consider them necessary.
+이 기술은 사용자가 리팩터링 요청을 생성하려고 할 때 호출됩니다. 아래 단계를 거쳐야 합니다. 필요하지 않다고 생각되면 단계를 건너뛸 수 있습니다.
 
-1. Ask the user for a long, detailed description of the problem they want to solve and any potential ideas for solutions.
+1. 사용자에게 해결하려는 문제에 대한 길고 자세한 설명과 잠재적인 솔루션 아이디어를 요청하세요.
 
-2. Explore the repo to verify their assertions and understand the current state of the codebase.
+2. 레포지토리를 탐색하여 주장을 확인하고 코드베이스의 현재 상태를 이해하세요.
 
-3. Ask whether they have considered other options, and present other options to them.
+3. 다른 옵션을 고려했는지 물어보고 다른 옵션을 제시하십시오.
 
-4. Interview the user about the implementation. Be extremely detailed and thorough.
+4. 구현에 관해 사용자와 인터뷰합니다. 매우 상세하고 철저하게 작성하십시오.
 
-5. Hammer out the exact scope of the implementation. Work out what you plan to change and what you plan not to change.
+5. 구현의 정확한 범위를 망치십시오. 무엇을 바꿀 것인지, 무엇을 바꾸지 않을 것인지 생각해 보세요.
 
-6. Look in the codebase to check for test coverage of this area of the codebase. If there is insufficient test coverage, ask the user what their plans for testing are.
+6. 코드베이스의 이 영역에 대한 테스트 적용 범위를 확인하려면 코드베이스를 살펴보세요. 테스트 적용 범위가 충분하지 않은 경우 사용자에게 테스트 계획이 무엇인지 물어보세요.
 
-7. Break the implementation into a plan of tiny commits. Remember Martin Fowler's advice to "make each refactoring step as small as possible, so that you can always see the program working."
+7. 구현을 작은 커밋 계획으로 나눕니다. "프로그램이 항상 작동하는 것을 볼 수 있도록 각 리팩토링 단계를 가능한 한 작게 만드십시오"라는 Martin Fowler의 조언을 기억하십시오.
 
-8. Create a GitHub issue with the refactor plan. Use the following template for the issue description:
+8. 리팩터링 계획을 사용하여 GitHub 이슈를 생성합니다. 문제 설명에는 다음 템플릿을 사용하세요.
 
 <refactor-plan-template>
 
-## Problem Statement
+## 문제 설명
 
-The problem that the developer is facing, from the developer's perspective.
+개발자의 관점에서 본 개발자가 직면하고 있는 문제입니다.
 
-## Solution
+## 솔루션
 
-The solution to the problem, from the developer's perspective.
+개발자의 관점에서 본 문제에 대한 해결책입니다.
 
-## Commits
+## 커밋
 
-A LONG, detailed implementation plan. Write the plan in plain English, breaking down the implementation into the tiniest commits possible. Each commit should leave the codebase in a working state.
+길고 상세한 구현 계획. 계획을 일반 영어로 작성하고 구현을 가능한 가장 작은 커밋으로 세분화합니다. 각 커밋은 코드베이스를 작동 상태로 유지해야 합니다.
 
-## Decision Document
+## 결정 문서
 
-A list of implementation decisions that were made. This can include:
+구현 결정이 내려진 목록입니다. 여기에는 다음이 포함될 수 있습니다.
 
-- The modules that will be built/modified
-- The interfaces of those modules that will be modified
-- Technical clarifications from the developer
-- Architectural decisions
-- Schema changes
-- API contracts
-- Specific interactions
+- 빌드/수정될 모듈
+- 수정될 모듈의 인터페이스
+- 개발자의 기술 설명
+- 아키텍처 결정
+- 스키마 변경
+- API 계약
+- 특정 상호작용
 
-Do NOT include specific file paths or code snippets. They may end up being outdated very quickly.
+특정 파일 경로나 코드 조각을 포함하지 마세요. 매우 빨리 구식이 될 수 있습니다.
 
-## Testing Decisions
+## 테스트 결정
 
-A list of testing decisions that were made. Include:
+내려진 테스트 결정 목록입니다. 포함:
 
-- A description of what makes a good test (only test external behavior, not implementation details)
-- Which modules will be tested
-- Prior art for the tests (i.e. similar types of tests in the codebase)
+- 좋은 테스트를 만드는 방법에 대한 설명(구현 세부 사항이 아닌 외부 동작만 테스트)
+- 테스트할 모듈
+- 테스트에 대한 선행 기술(즉, 코드베이스의 유사한 유형의 테스트)
 
-## Out of Scope
+## 범위를 벗어남
 
-A description of the things that are out of scope for this refactor.
+이 리팩터링의 범위를 벗어나는 항목에 대한 설명입니다.
 
-## Further Notes (optional)
+## 추가 참고 사항(선택 사항)
 
-Any further notes about the refactor.
+리팩터링에 대한 추가 참고 사항.
 
 </refactor-plan-template>

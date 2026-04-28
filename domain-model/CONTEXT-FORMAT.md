@@ -1,6 +1,6 @@
-# CONTEXT.md Format
+# CONTEXT.md 형식
 
-## Structure
+## 구조
 
 ```md
 # {Context Name}
@@ -36,21 +36,21 @@ _Avoid_: Client, buyer, account
 - "account" was used to mean both **Customer** and **User** — resolved: these are distinct concepts.
 ```
 
-## Rules
+## 규칙
 
-- **Be opinionated.** When multiple words exist for the same concept, pick the best one and list the others as aliases to avoid.
-- **Flag conflicts explicitly.** If a term is used ambiguously, call it out in "Flagged ambiguities" with a clear resolution.
-- **Keep definitions tight.** One sentence max. Define what it IS, not what it does.
-- **Show relationships.** Use bold term names and express cardinality where obvious.
-- **Only include terms specific to this project's context.** General programming concepts (timeouts, error types, utility patterns) don't belong even if the project uses them extensively. Before adding a term, ask: is this a concept unique to this context, or a general programming concept? Only the former belongs.
-- **Group terms under subheadings** when natural clusters emerge. If all terms belong to a single cohesive area, a flat list is fine.
-- **Write an example dialogue.** A conversation between a dev and a domain expert that demonstrates how the terms interact naturally and clarifies boundaries between related concepts.
+- **독단적이어야 합니다.** 동일한 개념에 대해 여러 단어가 존재하는 경우 가장 좋은 단어를 선택하고 다른 단어는 별칭으로 나열하여 피하십시오.
+- **플래그 충돌이 명시적으로 발생합니다.** 용어가 모호하게 사용되는 경우 명확한 해결 방법으로 "플래그된 모호성"을 명시하세요.
+- **정의를 엄격하게 유지하세요.** 최대 한 문장입니다. 그것이 무엇인지가 아니라 그것이 무엇인지 정의하십시오.
+- **관계 표시.** 굵은 용어 이름을 사용하고 분명한 경우 카디널리티를 표현합니다.
+- **이 프로젝트의 상황에 특정한 용어만 포함하세요.** 일반적인 프로그래밍 개념(시간 초과, 오류 유형, 유틸리티 패턴)은 프로젝트에서 광범위하게 사용하더라도 속하지 않습니다. 용어를 추가하기 전에 다음과 같이 질문하십시오. 이것이 이 컨텍스트에 고유한 개념입니까, 아니면 일반적인 프로그래밍 개념입니까? 전자만이 속한다.
+- **자연적인 클러스터가 나타날 때 부제목 아래 그룹 용어**. 모든 용어가 단일 응집 영역에 속하는 경우 단순 목록이 좋습니다.
+- **예시 대화를 작성하세요.** 용어가 어떻게 자연스럽게 상호 작용하는지 보여주고 관련 개념 간의 경계를 명확히 하는 개발자와 도메인 전문가 간의 대화입니다.
 
-## Single vs multi-context repos
+## 단일 및 다중 컨텍스트 레포지토리
 
-**Single context (most repos):** One `CONTEXT.md` at the repo root.
+**단일 컨텍스트(대부분의 레포지토리):** 레포지토리 루트에 하나의 `CONTEXT.md`.
 
-**Multiple contexts:** A `CONTEXT-MAP.md` at the repo root lists the contexts, where they live, and how they relate to each other:
+**다중 컨텍스트:** 레포지토리 루트의 `CONTEXT-MAP.md`에는 컨텍스트, 컨텍스트의 위치, 서로의 관계가 나열됩니다.
 
 ```md
 # Context Map
@@ -68,10 +68,10 @@ _Avoid_: Client, buyer, account
 - **Ordering ↔ Billing**: Shared types for `CustomerId` and `Money`
 ```
 
-The skill infers which structure applies:
+스킬은 어떤 구조가 적용되는지 추론합니다.
 
-- If `CONTEXT-MAP.md` exists, read it to find contexts
-- If only a root `CONTEXT.md` exists, single context
-- If neither exists, create a root `CONTEXT.md` lazily when the first term is resolved
+- `CONTEXT-MAP.md`이 존재하는 경우 이를 읽고 컨텍스트를 찾으세요.
+- 루트 `CONTEXT.md`만 존재하는 경우 단일 컨텍스트
+- 둘 다 존재하지 않으면 첫 번째 용어가 해결될 때 루트 `CONTEXT.md`을 느리게 만듭니다.
 
-When multiple contexts exist, infer which one the current topic relates to. If unclear, ask.
+여러 컨텍스트가 존재하는 경우 현재 주제가 어느 컨텍스트와 관련되어 있는지 추론합니다. 불분명한 경우 질문하십시오.

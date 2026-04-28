@@ -1,44 +1,44 @@
-# Interface Design
+# 인터페이스 디자인
 
-When the user wants to explore alternative interfaces for a chosen deepening candidate, use this parallel sub-agent pattern. Based on "Design It Twice" (Ousterhout) — your first idea is unlikely to be the best.
+사용자가 선택한 심화 후보에 대한 대체 인터페이스를 탐색하려는 경우 이 병렬 하위 에이전트 패턴을 사용하세요. "Design It Twice"(Ousterhout)에 따르면 첫 번째 아이디어는 최고가 아닐 가능성이 높습니다.
 
-Uses the vocabulary in [LANGUAGE.md](LANGUAGE.md) — **module**, **interface**, **seam**, **adapter**, **leverage**.
+[LANGUAGE.md](LANGUAGE.md) — **module**, **interface**, **seam**, **adapter**, **leverage**의 어휘를 사용합니다.
 
-## Process
+## 프로세스
 
-### 1. Frame the problem space
+### 1. 문제 공간의 틀을 잡아라
 
-Before spawning sub-agents, write a user-facing explanation of the problem space for the chosen candidate:
+하위 에이전트를 생성하기 전에 선택한 후보의 문제 공간에 대한 사용자 대면 설명을 작성합니다.
 
-- The constraints any new interface would need to satisfy
-- The dependencies it would rely on, and which category they fall into (see [DEEPENING.md](DEEPENING.md))
-- A rough illustrative code sketch to ground the constraints — not a proposal, just a way to make the constraints concrete
+- 새로운 인터페이스가 충족해야 하는 제약 조건
+- 의존하는 종속성과 해당 종속성이 속하는 범주([DEEPENING.md](DEEPENING.md) 참조)
+- 제약 조건을 기반으로 하는 대략적인 예시 코드 스케치 — 제안이 아니라 제약 조건을 구체적으로 만드는 방법일 뿐입니다.
 
-Show this to the user, then immediately proceed to Step 2. The user reads and thinks while the sub-agents work in parallel.
+이를 사용자에게 보여준 후 즉시 2단계로 진행합니다. 사용자는 하위 에이전트가 병렬로 작업하는 동안 읽고 생각합니다.
 
-### 2. Spawn sub-agents
+### 2. 하위 에이전트 생성
 
-Spawn 3+ sub-agents in parallel using the Agent tool. Each must produce a **radically different** interface for the deepened module.
+에이전트 도구를 사용하여 3개 이상의 하위 에이전트를 병렬로 생성합니다. 각각은 딥 모듈에 대해 **완전히 다른** 인터페이스를 생성해야 합니다.
 
-Prompt each sub-agent with a separate technical brief (file paths, coupling details, dependency category from [DEEPENING.md](DEEPENING.md), what sits behind the seam). The brief is independent of the user-facing problem-space explanation in Step 1. Give each agent a different design constraint:
+별도의 기술 개요(파일 경로, 결합 세부 정보, [DEEPENING.md](DEEPENING.md)의 종속성 범주, 이음새 뒤에 있는 내용)를 각 하위 에이전트에 표시합니다. 개요는 1단계에서 사용자가 직면하는 문제 공간 설명과 무관합니다. 각 에이전트에 서로 다른 설계 제약 조건을 부여합니다.
 
-- Agent 1: "Minimize the interface — aim for 1–3 entry points max. Maximise leverage per entry point."
-- Agent 2: "Maximise flexibility — support many use cases and extension."
-- Agent 3: "Optimise for the most common caller — make the default case trivial."
-- Agent 4 (if applicable): "Design around ports & adapters for cross-seam dependencies."
+- 에이전트 1: "인터페이스를 최소화하세요. 최대 1~3개의 진입점을 목표로 하세요. 진입점당 레버리지를 최대화하세요."
+- 에이전트 2: "유연성 극대화 - 다양한 사용 사례와 확장을 지원합니다."
+- 에이전트 3: "가장 일반적인 호출자에 맞게 최적화하세요. 기본 사례를 사소한 것으로 만드세요."
+- 에이전트 4(해당되는 경우): "교차 심 종속성을 위한 포트 및 어댑터를 중심으로 설계합니다."
 
-Include both [LANGUAGE.md](LANGUAGE.md) vocabulary and CONTEXT.md vocabulary in the brief so each sub-agent names things consistently with the architecture language and the project's domain language.
+개요에 [LANGUAGE.md](LANGUAGE.md) 어휘와 CONTEXT.md 어휘를 모두 포함하여 각 하위 에이전트가 아키텍처 언어 및 프로젝트의 도메인 언어와 일관되게 이름을 지정하도록 합니다.
 
-Each sub-agent outputs:
+각 하위 에이전트는 다음을 출력합니다.
 
-1. Interface (types, methods, params — plus invariants, ordering, error modes)
-2. Usage example showing how callers use it
-3. What the implementation hides behind the seam
-4. Dependency strategy and adapters (see [DEEPENING.md](DEEPENING.md))
-5. Trade-offs — where leverage is high, where it's thin
+1. 인터페이스(유형, 메소드, 매개변수 및 불변성, 순서, 오류 모드)
+2. 호출자가 어떻게 사용하는지 보여주는 사용 예
+3. 구현이 이음매 뒤에 숨기는 것
+4. 종속성 전략 및 어댑터([DEEPENING.md](DEEPENING.md) 참조)
+5. 트레이드 오프 — 레버리지가 높은 곳과 얇은 곳
 
-### 3. Present and compare
+### 3. 발표 및 비교
 
-Present designs sequentially so the user can absorb each one, then compare them in prose. Contrast by **depth** (leverage at the interface), **locality** (where change concentrates), and **seam placement**.
+사용자가 각 디자인을 흡수할 수 있도록 디자인을 순차적으로 제시한 다음 산문으로 비교할 수 있습니다. **depth**(인터페이스 활용), **locality**(변화가 집중되는 곳) 및 **이음새 배치**를 기준으로 대조합니다.
 
-After comparing, give your own recommendation: which design you think is strongest and why. If elements from different designs would combine well, propose a hybrid. Be opinionated — the user wants a strong read, not a menu.
+비교한 후 자신이 가장 강력하다고 생각하는 디자인과 그 이유를 추천해 주세요. 서로 다른 디자인의 요소가 잘 결합된다면 하이브리드를 제안해보세요. 독선적이어야 합니다. 사용자는 메뉴가 아닌 강력한 읽기를 원합니다.

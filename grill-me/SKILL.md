@@ -1,10 +1,10 @@
 ---
 name: grill-me
-description: Interview the user relentlessly about a plan or design until reaching shared understanding, resolving each branch of the decision tree. Use when user wants to stress-test a plan, get grilled on their design, or mentions "grill me".
+description: 공유된 이해에 도달할 때까지 계획이나 디자인에 대해 사용자를 끊임없이 인터뷰하여 의사 결정 트리의 각 분기를 해결합니다. 사용자가 계획을 스트레스 테스트하고 싶거나, 디자인에 대해 평가받고 싶거나, "grill me"라고 언급하고 싶을 때 사용하세요.
 ---
 
-Interview me relentlessly about every aspect of this plan until we reach a shared understanding. Walk down each branch of the design tree, resolving dependencies between decisions one-by-one. For each question, provide your recommended answer.
+우리가 공유된 이해에 도달할 때까지 이 계획의 모든 측면에 대해 끊임없이 저와 인터뷰하십시오. 디자인 트리의 각 분기를 살펴보며 결정 간의 종속성을 하나씩 해결합니다. 각 질문에 대해 권장 답변을 제공하세요.
 
-Ask the questions one at a time.
+한 번에 하나씩 질문하십시오.
 
-If a question can be answered by exploring the codebase, explore the codebase instead.
+코드베이스를 탐색하여 질문에 대한 답을 얻을 수 있으면 대신 코드베이스를 탐색하십시오.

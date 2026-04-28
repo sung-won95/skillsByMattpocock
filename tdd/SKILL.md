@@ -1,32 +1,32 @@
 ---
 name: tdd
-description: Test-driven development with red-green-refactor loop. Use when user wants to build features or fix bugs using TDD, mentions "red-green-refactor", wants integration tests, or asks for test-first development.
+description: RED-GREEN-REFACTOR 루프를 사용한 테스트 중심 개발. 사용자가 TDD를 사용하여 기능을 구축하거나 버그를 수정하려고 하거나, "red-green-refactor"를 언급하거나, 통합 테스트를 원하거나, 테스트 우선 개발을 요청할 때 사용하세요.
 ---
 
-# Test-Driven Development
+# 테스트 주도 개발
 
-## Philosophy
+## 철학
 
-**Core principle**: Tests should verify behavior through public interfaces, not implementation details. Code can change entirely; tests shouldn't.
+**핵심 원칙**: 테스트는 구현 세부정보가 아닌 공개 인터페이스를 통해 동작을 확인해야 합니다. 코드는 완전히 바뀔 수 있습니다. 테스트는 그래서는 안 됩니다.
 
-**Good tests** are integration-style: they exercise real code paths through public APIs. They describe _what_ the system does, not _how_ it does it. A good test reads like a specification - "user can checkout with valid cart" tells you exactly what capability exists. These tests survive refactors because they don't care about internal structure.
+**좋은 테스트**는 통합 스타일입니다. 공개 API를 통해 실제 코드 경로를 실행합니다. 그들은 시스템이 _어떻게_ 하는지가 아니라, 시스템이 _무엇을_ 하는지 설명합니다. 좋은 테스트는 사양과 같습니다. "사용자는 유효한 장바구니로 결제할 수 있습니다"는 어떤 기능이 있는지 정확하게 알려줍니다. 이러한 테스트는 내부 구조에 신경 쓰지 않기 때문에 리팩터링 후에도 유지됩니다.
 
-**Bad tests** are coupled to implementation. They mock internal collaborators, test private methods, or verify through external means (like querying a database directly instead of using the interface). The warning sign: your test breaks when you refactor, but behavior hasn't changed. If you rename an internal function and tests fail, those tests were testing implementation, not behavior.
+**잘못된 테스트**는 구현과 결합됩니다. 내부 협력자를 mock하고, 비공개 메서드를 테스트하거나, 외부 수단(인터페이스를 사용하는 대신 데이터베이스를 직접 쿼리하는 등)을 통해 확인합니다. 경고 신호: 리팩터링 시 테스트가 중단되지만 동작은 변경되지 않았습니다. 내부 함수의 이름을 바꾸고 테스트가 실패하면 해당 테스트는 동작이 아닌 구현을 테스트하는 것입니다.
 
-See [tests.md](tests.md) for examples and [mocking.md](mocking.md) for mocking guidelines.
+예시는 [tests.md](tests.md)을, mock 지침은 [mocking.md](mocking.md)을 참조하세요.
 
-## Anti-Pattern: Horizontal Slices
+## 안티 패턴: 수평 슬라이스
 
-**DO NOT write all tests first, then all implementation.** This is "horizontal slicing" - treating RED as "write all tests" and GREEN as "write all code."
+**모든 테스트를 먼저 작성한 다음 모든 구현을 작성하지 마십시오.** 이는 "수평 분할"입니다. 즉, RED를 "모든 테스트 작성"으로, GREEN을 "모든 코드 작성"으로 취급합니다.
 
-This produces **crap tests**:
+**엉터리 테스트**가 생성됩니다.
 
-- Tests written in bulk test _imagined_ behavior, not _actual_ behavior
-- You end up testing the _shape_ of things (data structures, function signatures) rather than user-facing behavior
-- Tests become insensitive to real changes - they pass when behavior breaks, fail when behavior is fine
-- You outrun your headlights, committing to test structure before understanding the implementation
+- _실제_ 동작이 아닌 _상상된_ 동작을 대량 테스트하도록 작성된 테스트
+- 결국 사용자가 직면하는 동작보다는 사물의 _모양_(데이터 구조, 함수 시그니처)을 테스트하게 됩니다.
+- 테스트는 실제 변경 사항에 둔감해집니다. 동작이 중단되면 통과하고, 동작이 양호하면 실패합니다.
+- 구현을 이해하기 전에 구조 테스트에 전념하여 헤드라이트를 능가합니다.
 
-**Correct approach**: Vertical slices via tracer bullets. One test → one implementation → repeat. Each test responds to what you learned from the previous cycle. Because you just wrote the code, you know exactly what behavior matters and how to verify it.
+**올바른 접근 방식**: 트레이서 불릿을 통한 수직 슬라이스. 하나의 테스트 → 하나의 구현 → 반복. 각 테스트는 이전 주기에서 배운 내용에 응답합니다. 방금 코드를 작성했으므로 어떤 동작이 중요한지, 어떻게 확인해야 하는지 정확히 알 수 있습니다.
 
 ```
 WRONG (horizontal):
@@ -40,63 +40,63 @@ RIGHT (vertical):
   ...
 ```
 
-## Workflow
+## 작업흐름
 
-### 1. Planning
+### 1. 기획
 
-Before writing any code:
+코드를 작성하기 전에:
 
-- [ ] Confirm with user what interface changes are needed
-- [ ] Confirm with user which behaviors to test (prioritize)
-- [ ] Identify opportunities for [deep modules](deep-modules.md) (small interface, deep implementation)
-- [ ] Design interfaces for [testability](interface-design.md)
-- [ ] List the behaviors to test (not implementation steps)
-- [ ] Get user approval on the plan
+- [ ] 어떤 인터페이스 변경이 필요한지 사용자에게 확인
+- [ ] 어떤 동작을 테스트할지 사용자에게 확인(우선순위 지정)
+- [ ] [deep modules](deep-modules.md)에 대한 기회 식별(작은 인터페이스, 심층 구현)
+- [ ] [testability](interface-design.md)용 디자인 인터페이스
+- [ ] 테스트할 동작 나열(구현 단계 아님)
+- [ ] 계획에 대한 사용자 승인 받기
 
-Ask: "What should the public interface look like? Which behaviors are most important to test?"
+질문: "공개 인터페이스는 어떤 모습이어야 합니까? 어떤 동작을 테스트해야 합니까?"
 
-**You can't test everything.** Confirm with the user exactly which behaviors matter most. Focus testing effort on critical paths and complex logic, not every possible edge case.
+**모든 것을 테스트할 수는 없습니다.** 어떤 행동이 가장 중요한지 사용자에게 정확히 확인하세요. 가능한 모든 엣지 케이스가 아닌 중요한 경로와 복잡한 로직에 테스트 노력을 집중하세요.
 
-### 2. Tracer Bullet
+### 2. 트레이서 총알
 
-Write ONE test that confirms ONE thing about the system:
+시스템에 대해 한 가지를 확인하는 하나의 테스트를 작성하십시오.
 
 ```
 RED:   Write test for first behavior → test fails
 GREEN: Write minimal code to pass → test passes
 ```
 
-This is your tracer bullet - proves the path works end-to-end.
+이것이 바로 트레이서 불릿입니다. 경로가 처음부터 끝까지 작동한다는 것을 증명합니다.
 
-### 3. Incremental Loop
+### 3. 증분 루프
 
-For each remaining behavior:
+나머지 각 동작에 대해 다음을 수행합니다.
 
 ```
 RED:   Write next test → fails
 GREEN: Minimal code to pass → passes
 ```
 
-Rules:
+규칙:
 
-- One test at a time
-- Only enough code to pass current test
-- Don't anticipate future tests
-- Keep tests focused on observable behavior
+- 한 번에 하나의 테스트
+- 현재 테스트를 통과하기에 충분한 코드만
+- 미래의 테스트를 예상하지 마십시오
+- 관찰 가능한 동작에 초점을 맞춘 테스트 유지
 
-### 4. Refactor
+### 4. 리팩터링
 
-After all tests pass, look for [refactor candidates](refactoring.md):
+모든 테스트를 통과한 후 [refactor candidates](refactoring.md)을 찾으세요.
 
-- [ ] Extract duplication
-- [ ] Deepen modules (move complexity behind simple interfaces)
-- [ ] Apply SOLID principles where natural
-- [ ] Consider what new code reveals about existing code
-- [ ] Run tests after each refactor step
+- [ ] 중복 추출
+- [ ] 모듈 심화(간단한 인터페이스로 복잡성을 이동)
+- [ ] 자연스러운 곳에 SOLID 원칙을 적용하세요.
+- [ ] 새로운 코드가 기존 코드에 대해 무엇을 드러내는지 생각해 보세요.
+- [ ] 각 리팩터링 단계 후에 테스트 실행
 
-**Never refactor while RED.** Get to GREEN first.
+**RED 상태에서는 절대 리팩터링하지 마세요.** 먼저 GREEN으로 전환하세요.
 
-## Checklist Per Cycle
+## 주기별 체크리스트
 
 ```
 [ ] Test describes behavior, not implementation

@@ -1,29 +1,29 @@
 ---
 name: design-an-interface
-description: Generate multiple radically different interface designs for a module using parallel sub-agents. Use when user wants to design an API, explore interface options, compare module shapes, or mentions "design it twice".
+description: 병렬 하위 에이전트를 사용하여 모듈에 대해 근본적으로 다른 여러 인터페이스 디자인을 생성합니다. 사용자가 API를 디자인하고, 인터페이스 옵션을 탐색하고, 모듈 모양을 비교하고 싶거나 "두 번 디자인"을 언급하고 싶을 때 사용하세요.
 ---
 
-# Design an Interface
+# 인터페이스 디자인
 
-Based on "Design It Twice" from "A Philosophy of Software Design": your first idea is unlikely to be the best. Generate multiple radically different designs, then compare.
+"소프트웨어 디자인 철학"의 "두 번 디자인하기"를 기반으로 합니다. 첫 번째 아이디어는 최고가 아닐 가능성이 높습니다. 근본적으로 다른 여러 디자인을 생성한 후 비교하세요.
 
-## Workflow
+## 작업흐름
 
-### 1. Gather Requirements
+### 1. 요구사항 수집
 
-Before designing, understand:
+설계하기 전에 다음 사항을 이해하십시오.
 
-- [ ] What problem does this module solve?
-- [ ] Who are the callers? (other modules, external users, tests)
-- [ ] What are the key operations?
-- [ ] Any constraints? (performance, compatibility, existing patterns)
-- [ ] What should be hidden inside vs exposed?
+- [ ] 이 모듈은 어떤 문제를 해결합니까?
+- [ ] 호출자는 누구입니까? (다른 모듈, 외부 사용자, 테스트)
+- [ ] 주요 작업은 무엇입니까?
+- [ ] 제약이 있나요? (성능, 호환성, 기존 패턴)
+- [ ] 안에 숨겨야 할 것과 노출해야 할 것은 무엇입니까?
 
-Ask: "What does this module need to do? Who will use it?"
+질문: "이 모듈은 무엇을 해야 합니까? 누가 사용할 것입니까?"
 
-### 2. Generate Designs (Parallel Sub-Agents)
+### 2. 디자인 생성(병렬 하위 에이전트)
 
-Spawn 3+ sub-agents simultaneously using Task tool. Each must produce a **radically different** approach.
+작업 도구를 사용하여 3개 이상의 하위 에이전트를 동시에 생성합니다. 각각은 **완전히 다른** 접근 방식을 만들어내야 합니다.
 
 ```
 Prompt template for each sub-agent:
@@ -45,50 +45,50 @@ Output format:
 4. Trade-offs of this approach
 ```
 
-### 3. Present Designs
+### 3. 현재 디자인
 
-Show each design with:
+다음을 포함하여 각 디자인을 표시합니다.
 
-1. **Interface signature** - types, methods, params
-2. **Usage examples** - how callers actually use it in practice
-3. **What it hides** - complexity kept internal
+1. **인터페이스 서명** - 유형, 메소드, 매개변수
+2. **사용 예** - 호출자가 실제로 이를 어떻게 사용하는지
+3. **숨겨지는 것** - 내부적으로 유지되는 복잡성
 
-Present designs sequentially so user can absorb each approach before comparison.
+사용자가 비교하기 전에 각 접근 방식을 흡수할 수 있도록 디자인을 순차적으로 제시합니다.
 
-### 4. Compare Designs
+### 4. 디자인 비교
 
-After showing all designs, compare them on:
+모든 디자인을 보여준 후 다음과 같이 비교하십시오.
 
-- **Interface simplicity**: fewer methods, simpler params
-- **General-purpose vs specialized**: flexibility vs focus
-- **Implementation efficiency**: does shape allow efficient internals?
-- **Depth**: small interface hiding significant complexity (good) vs large interface with thin implementation (bad)
-- **Ease of correct use** vs **ease of misuse**
+- **인터페이스 단순성**: 더 적은 메소드, 더 단순한 매개변수
+- **범용 vs 특수**: 유연성 vs 집중
+- **구현 효율성**: 모양이 효율적인 내부를 허용합니까?
+- **깊이**: 상당한 복잡성을 숨기는 작은 인터페이스(좋음)와 씬 구현이 포함된 큰 인터페이스(나쁨)
+- **올바른 사용의 용이성** vs **오용의 용이성**
 
-Discuss trade-offs in prose, not tables. Highlight where designs diverge most.
+표가 아닌 산문의 장단점에 대해 토론하십시오. 디자인이 가장 많이 갈라지는 부분을 강조하세요.
 
-### 5. Synthesize
+### 5. 합성
 
-Often the best design combines insights from multiple options. Ask:
+종종 최고의 디자인은 여러 옵션에서 얻은 통찰력을 결합합니다. 질문하세요:
 
-- "Which design best fits your primary use case?"
-- "Any elements from other designs worth incorporating?"
+- "귀하의 기본 사용 사례에 가장 적합한 디자인은 무엇입니까?"
+- "다른 디자인의 요소 중 통합할 가치가 있는 요소가 있나요?"
 
-## Evaluation Criteria
+## 평가기준
 
-From "A Philosophy of Software Design":
+"소프트웨어 디자인 철학"에서:
 
-**Interface simplicity**: Fewer methods, simpler params = easier to learn and use correctly.
+**인터페이스 단순성**: 더 적은 메소드, 더 단순한 매개변수 = 배우기 쉽고 올바르게 사용하기가 더 쉽습니다.
 
-**General-purpose**: Can handle future use cases without changes. But beware over-generalization.
+**범용**: 변경 없이 향후 사용 사례를 처리할 수 있습니다. 하지만 지나친 일반화는 주의하세요.
 
-**Implementation efficiency**: Does interface shape allow efficient implementation? Or force awkward internals?
+**구현 효율성**: 인터페이스 모양이 효율적인 구현을 가능하게 합니까? 아니면 어색한 내부를 강요하나요?
 
-**Depth**: Small interface hiding significant complexity = deep module (good). Large interface with thin implementation = shallow module (avoid).
+**깊이**: 상당한 복잡성을 숨기는 작은 인터페이스 = 딥 모듈(양호) 얇은 구현을 통한 대규모 인터페이스 = 섈로우 모듈(피함)
 
-## Anti-Patterns
+## 안티 패턴
 
-- Don't let sub-agents produce similar designs - enforce radical difference
-- Don't skip comparison - the value is in contrast
-- Don't implement - this is purely about interface shape
-- Don't evaluate based on implementation effort
+- 하위 에이전트가 유사한 디자인을 생성하도록 허용하지 말고 근본적인 차이를 적용하십시오.
+- 비교를 건너뛰지 마세요. 값이 대조적입니다.
+- 구현하지 마세요. 이는 순전히 인터페이스 모양에 관한 것입니다.
+- 구현 노력을 기반으로 평가하지 마세요.

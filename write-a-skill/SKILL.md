@@ -1,29 +1,29 @@
 ---
 name: write-a-skill
-description: Create new agent skills with proper structure, progressive disclosure, and bundled resources. Use when user wants to create, write, or build a new skill.
+description: 적절한 구조, 점진적인 공개 및 번들 리소스를 통해 새로운 에이전트 스킬을 만드세요. 사용자가 새로운 스킬을 생성, 작성 또는 구축하려고 할 때 사용합니다.
 ---
 
-# Writing Skills
+# 글쓰기 능력
 
-## Process
+## 프로세스
 
-1. **Gather requirements** - ask user about:
-   - What task/domain does the skill cover?
-   - What specific use cases should it handle?
-   - Does it need executable scripts or just instructions?
-   - Any reference materials to include?
+1. **요구사항 수집** - 사용자에게 다음 사항을 질문합니다.
+   - 기술이 다루는 작업/영역은 무엇입니까?
+   - 어떤 구체적인 사용 사례를 처리해야 합니까?
+   - 실행 가능한 스크립트가 필요한가요, 아니면 지침만 필요한가요?
+   - 포함할 참고 자료가 있나요?
 
-2. **Draft the skill** - create:
-   - SKILL.md with concise instructions
-   - Additional reference files if content exceeds 500 lines
-   - Utility scripts if deterministic operations needed
+2. **스킬 초안** - 생성:
+   - 간결한 지침이 포함된 SKILL.md
+   - 내용이 500줄을 초과하는 경우 추가 참조 파일
+   - 결정적 작업이 필요한 경우 유틸리티 스크립트
 
-3. **Review with user** - present draft and ask:
-   - Does this cover your use cases?
-   - Anything missing or unclear?
-   - Should any section be more/less detailed?
+3. **사용자와 함께 검토** - 초안을 제시하고 다음과 같이 질문합니다.
+   - 여기에는 귀하의 사용 사례가 포함됩니까?
+   - 누락되었거나 불분명한 내용이 있나요?
+   - 어떤 섹션이 더 상세하거나 덜 상세해야 합니까?
 
-## Skill Structure
+## 스킬 구조
 
 ```
 skill-name/
@@ -34,7 +34,7 @@ skill-name/
     └── helper.js
 ```
 
-## SKILL.md Template
+## SKILL.md 템플릿
 
 ```md
 ---
@@ -57,61 +57,61 @@ description: Brief description of capability. Use when [specific triggers].
 [Link to separate files: See [REFERENCE.md](REFERENCE.md)]
 ```
 
-## Description Requirements
+## 설명 요구사항
 
-The description is **the only thing your agent sees** when deciding which skill to load. It's surfaced in the system prompt alongside all other installed skills. Your agent reads these descriptions and picks the relevant skill based on the user's request.
+설명은 로드할 스킬을 결정할 때 **에이전트가 볼 수 있는 유일한 것**입니다. 이는 설치된 다른 모든 기술과 함께 시스템 프롬프트에 표시됩니다. 에이전트는 이러한 설명을 읽고 사용자의 요청에 따라 관련 기술을 선택합니다.
 
-**Goal**: Give your agent just enough info to know:
+**목표**: 에이전트에게 다음 사항을 알 수 있을 만큼 충분한 정보를 제공하세요.
 
-1. What capability this skill provides
-2. When/why to trigger it (specific keywords, contexts, file types)
+1. 이 스킬이 제공하는 기능
+2. 트리거 시기/이유(특정 키워드, 컨텍스트, 파일 형식)
 
-**Format**:
+**형식**:
 
-- Max 1024 chars
-- Write in third person
-- First sentence: what it does
-- Second sentence: "Use when [specific triggers]"
+- 최대 1024자
+- 3인칭으로 쓰세요
+- 첫 번째 문장: 그것이 하는 일
+- 두 번째 문장: "[특정 트리거]일 때 사용하세요."
 
-**Good example**:
+**좋은 예**:
 
 ```
 Extract text and tables from PDF files, fill forms, merge documents. Use when working with PDF files or when user mentions PDFs, forms, or document extraction.
 ```
 
-**Bad example**:
+**나쁜 예**:
 
 ```
 Helps with documents.
 ```
 
-The bad example gives your agent no way to distinguish this from other document skills.
+나쁜 예는 에이전트가 이를 다른 문서 기술과 구별할 수 있는 방법을 제공하지 않습니다.
 
-## When to Add Scripts
+## 스크립트를 추가해야 하는 경우
 
-Add utility scripts when:
+다음과 같은 경우 유틸리티 스크립트를 추가하세요.
 
-- Operation is deterministic (validation, formatting)
-- Same code would be generated repeatedly
-- Errors need explicit handling
+- 작업이 결정적입니다(검증, 서식 지정).
+- 동일한 코드가 반복적으로 생성됩니다.
+- 오류에는 명시적인 처리가 필요합니다.
 
-Scripts save tokens and improve reliability vs generated code.
+스크립트는 토큰을 저장하고 생성된 코드에 비해 안정성을 향상시킵니다.
 
-## When to Split Files
+## 파일을 분할하는 경우
 
-Split into separate files when:
+다음과 같은 경우 별도의 파일로 분할합니다.
 
-- SKILL.md exceeds 100 lines
-- Content has distinct domains (finance vs sales schemas)
-- Advanced features are rarely needed
+- SKILL.md가 100줄을 초과합니다.
+- 콘텐츠에는 고유한 도메인이 있습니다(재무 및 판매 스키마).
+- 고급 기능이 거의 필요하지 않음
 
-## Review Checklist
+## 체크리스트 검토
 
-After drafting, verify:
+초안을 작성한 후 다음을 확인하세요.
 
-- [ ] Description includes triggers ("Use when...")
-- [ ] SKILL.md under 100 lines
-- [ ] No time-sensitive info
-- [ ] Consistent terminology
-- [ ] Concrete examples included
-- [ ] References one level deep
+- [ ] 설명에는 트리거("다음 경우에 사용...")가 포함됩니다.
+- [ ] 100줄 미만의 SKILL.md
+- [ ] 시간에 민감한 정보 없음
+- [ ] 일관된 용어
+- [ ] 구체적인 예시가 포함되어 있습니다.
+- [ ] 한 수준 깊이의 참조

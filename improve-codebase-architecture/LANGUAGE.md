@@ -1,53 +1,53 @@
-# Language
+# 언어
 
-Shared vocabulary for every suggestion this skill makes. Use these terms exactly — don't substitute "component," "service," "API," or "boundary." Consistent language is the whole point.
+이 기술이 제시하는 모든 제안에 대해 공유된 어휘입니다. 이러한 용어를 정확하게 사용하십시오. "구성 요소", "서비스", "API" 또는 "경계"를 대체하지 마십시오. 일관된 언어가 핵심입니다.
 
-## Terms
+## 용어
 
-**Module**
-Anything with an interface and an implementation. Deliberately scale-agnostic — applies equally to a function, class, package, or tier-spanning slice.
-_Avoid_: unit, component, service.
+**모듈**
+인터페이스와 구현이 있는 모든 것. 의도적으로 규모에 구애받지 않음 — 함수, 클래스, 패키지 또는 계층 확장 슬라이스에 동일하게 적용됩니다.
+_피해야 할_: 단위, 구성요소, 서비스.
 
-**Interface**
-Everything a caller must know to use the module correctly. Includes the type signature, but also invariants, ordering constraints, error modes, required configuration, and performance characteristics.
-_Avoid_: API, signature (too narrow — those refer only to the type-level surface).
+**인터페이스**
+호출자가 모듈을 올바르게 사용하기 위해 알아야 하는 모든 것입니다. 유형 서명뿐만 아니라 불변성, 순서 제약 조건, 오류 모드, 필수 구성 및 성능 특성도 포함됩니다.
+_Avoid_: API, 서명(너무 좁음 - 유형 수준 표면만 참조함)
 
-**Implementation**
-What's inside a module — its body of code. Distinct from **Adapter**: a thing can be a small adapter with a large implementation (a Postgres repo) or a large adapter with a small implementation (an in-memory fake). Reach for "adapter" when the seam is the topic; "implementation" otherwise.
+**구현**
+모듈 내부에는 무엇이 있습니까? 코드 본문입니다. **어댑터**와 구별: 대규모 구현(Postgres 레포지토리)이 포함된 소형 어댑터 또는 소규모 구현(메모리 내 가짜)이 포함된 대형 어댑터일 수 있습니다. 솔기가 주제인 경우 "어댑터"를 찾으세요. 그렇지 않으면 "구현"입니다.
 
-**Depth**
-Leverage at the interface — the amount of behaviour a caller (or test) can exercise per unit of interface they have to learn. A module is **deep** when a large amount of behaviour sits behind a small interface. A module is **shallow** when the interface is nearly as complex as the implementation.
+**깊이**
+인터페이스 활용 — 호출자(또는 테스트)가 배워야 하는 인터페이스 단위당 실행할 수 있는 동작의 양입니다. 작은 인터페이스 뒤에 많은 양의 동작이 있을 때 모듈은 **deep**입니다. 인터페이스가 구현만큼 복잡할 때 모듈은 **shallow**입니다.
 
-**Seam** _(from Michael Feathers)_
-A place where you can alter behaviour without editing in that place. The *location* at which a module's interface lives. Choosing where to put the seam is its own design decision, distinct from what goes behind it.
-_Avoid_: boundary (overloaded with DDD's bounded context).
+**심** _(Michael Feathers에서)_
+편집하지 않고도 동작을 변경할 수 있는 곳입니다. 모듈의 인터페이스가 존재하는 *위치*입니다. 솔기를 놓을 위치를 선택하는 것은 그 자체의 디자인 결정이며, 그 뒤에 오는 것과는 다릅니다.
+_Avoid_: 경계(DDD의 제한된 컨텍스트로 오버로드됨)
 
-**Adapter**
-A concrete thing that satisfies an interface at a seam. Describes *role* (what slot it fills), not substance (what's inside).
+**어댑터**
+솔기 부분에서 인터페이스를 만족시키는 구체적인 것. 내용(내부 내용)이 아닌 *역할*(채우는 슬롯)을 설명합니다.
 
-**Leverage**
-What callers get from depth. More capability per unit of interface they have to learn. One implementation pays back across N call sites and M tests.
+**레버리지**
+호출자가 깊이에서 얻는 것. 인터페이스 단위당 더 많은 기능을 배워야 합니다. 하나의 구현은 N개의 호출 사이트와 M개의 테스트에 걸쳐 보상을 제공합니다.
 
-**Locality**
-What maintainers get from depth. Change, bugs, knowledge, and verification concentrate at one place rather than spreading across callers. Fix once, fixed everywhere.
+**지역**
+관리자가 심층적으로 얻는 것. 변경, 버그, 지식 및 검증은 호출자에게 퍼지지 않고 한 곳에 집중됩니다. 한 번 고치면 모든 곳에서 고쳐집니다.
 
-## Principles
+## 원칙
 
-- **Depth is a property of the interface, not the implementation.** A deep module can be internally composed of small, mockable, swappable parts — they just aren't part of the interface. A module can have **internal seams** (private to its implementation, used by its own tests) as well as the **external seam** at its interface.
-- **The deletion test.** Imagine deleting the module. If complexity vanishes, the module wasn't hiding anything (it was a pass-through). If complexity reappears across N callers, the module was earning its keep.
-- **The interface is the test surface.** Callers and tests cross the same seam. If you want to test *past* the interface, the module is probably the wrong shape.
-- **One adapter means a hypothetical seam. Two adapters means a real one.** Don't introduce a seam unless something actually varies across it.
+- **깊이는 구현이 아닌 인터페이스의 속성입니다.** 딥 모듈은 내부적으로 작고, mock 가능하고, 교체 가능한 부분으로 구성될 수 있습니다. 이는 단지 인터페이스의 일부가 아닙니다. 모듈에는 **내부 이음새**(구현 전용, 자체 테스트에서 사용됨)와 인터페이스의 **외부 이음새**가 있을 수 있습니다.
+- **삭제 테스트.** 모듈을 삭제한다고 상상해보세요. 복잡성이 사라진다면 모듈은 아무것도 숨기지 않은 것입니다(통과였습니다). N 호출자 전체에 복잡성이 다시 나타나면 모듈이 유지되는 것입니다.
+- **인터페이스는 테스트 표면입니다.** 호출자와 테스트는 동일한 이음새를 교차합니다. 인터페이스를 *지나서* 테스트하고 싶다면 모듈의 모양이 잘못된 것일 수 있습니다.
+- **어댑터 1개는 가상의 솔기를 의미합니다. 두 개의 어댑터는 실제 어댑터를 의미합니다.** 실제로 무엇인가가 교차하지 않는 한 솔기를 삽입하지 마십시오.
 
-## Relationships
+## 관계
 
-- A **Module** has exactly one **Interface** (the surface it presents to callers and tests).
-- **Depth** is a property of a **Module**, measured against its **Interface**.
-- A **Seam** is where a **Module**'s **Interface** lives.
-- An **Adapter** sits at a **Seam** and satisfies the **Interface**.
-- **Depth** produces **Leverage** for callers and **Locality** for maintainers.
+- **모듈**에는 정확히 하나의 **인터페이스**(호출자와 테스트에 표시되는 표면)가 있습니다.
+- **깊이**는 **인터페이스**에 대해 측정된 **모듈**의 속성입니다.
+- **Seam**은 **모듈**의 **인터페이스**가 있는 곳입니다.
+- **어댑터**는 **이음새**에 위치하며 **인터페이스**를 충족합니다.
+- **깊이**는 호출자에게는 **레버리지**를, 관리자에게는 **지역성**을 생성합니다.
 
-## Rejected framings
+## 거부된 프레이밍
 
-- **Depth as ratio of implementation-lines to interface-lines** (Ousterhout): rewards padding the implementation. We use depth-as-leverage instead.
-- **"Interface" as the TypeScript `interface` keyword or a class's public methods**: too narrow — interface here includes every fact a caller must know.
-- **"Boundary"**: overloaded with DDD's bounded context. Say **seam** or **interface**.
+- **인터페이스 라인에 대한 구현 라인의 비율에 따른 깊이**(Ousterhout): 구현 패딩을 보상합니다. 대신에 깊이를 지렛대로 사용합니다.
+- **TypeScript `interface` 키워드 또는 클래스의 공개 메서드인 "인터페이스"**: 너무 좁습니다. 여기 인터페이스에는 호출자가 알아야 하는 모든 사실이 포함되어 있습니다.
+- **"경계"**: DDD의 제한된 컨텍스트로 오버로드되었습니다. **seam** 또는 **interface**을(를) 말하세요.

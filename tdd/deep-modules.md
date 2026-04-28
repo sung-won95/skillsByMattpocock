@@ -1,8 +1,8 @@
-# Deep Modules
+# 딥 모듈
 
-From "A Philosophy of Software Design":
+"소프트웨어 디자인 철학"에서:
 
-**Deep module** = small interface + lots of implementation
+**딥 모듈** = 작은 인터페이스 + 많은 구현
 
 ```
 ┌─────────────────────┐
@@ -16,7 +16,7 @@ From "A Philosophy of Software Design":
 └─────────────────────┘
 ```
 
-**Shallow module** = large interface + little implementation (avoid)
+**섈로우 모듈** = 큰 인터페이스 + 작은 구현(피함)
 
 ```
 ┌─────────────────────────────────┐
@@ -26,8 +26,8 @@ From "A Philosophy of Software Design":
 └─────────────────────────────────┘
 ```
 
-When designing interfaces, ask:
+인터페이스를 디자인할 때 다음 사항을 질문하십시오.
 
-- Can I reduce the number of methods?
-- Can I simplify the parameters?
-- Can I hide more complexity inside?
+- 메소드 수를 줄일 수 있나요?
+- 매개변수를 단순화할 수 있나요?
+- 내부에 더 많은 복잡성을 숨길 수 있나요?

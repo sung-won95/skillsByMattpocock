@@ -1,76 +1,76 @@
 ---
 name: improve-codebase-architecture
-description: Find deepening opportunities in a codebase, informed by the domain language in CONTEXT.md and the decisions in docs/adr/. Use when the user wants to improve architecture, find refactoring opportunities, consolidate tightly-coupled modules, or make a codebase more testable and AI-navigable.
+description: CONTEXT.md의 도메인 언어와 docs/adr/의 결정을 통해 정보를 얻은 코드베이스에서 심화 기회를 찾아보세요. 사용자가 아키텍처를 개선하고, 리팩토링 기회를 찾고, 긴밀하게 결합된 모듈을 통합하거나, 코드베이스를 보다 테스트 가능하고 AI 탐색 가능하게 만들고 싶을 때 사용합니다.
 ---
 
-# Improve Codebase Architecture
+# 코드베이스 아키텍처 개선
 
-Surface architectural friction and propose **deepening opportunities** — refactors that turn shallow modules into deep ones. The aim is testability and AI-navigability.
+아키텍처 마찰을 표면화하고 **심화 기회**를 제안합니다. 섈로우 모듈을 딥 모듈로 바꾸는 리팩터링입니다. 목표는 테스트 가능성과 AI 탐색 가능성입니다.
 
-## Glossary
+## 용어집
 
-Use these terms exactly in every suggestion. Consistent language is the point — don't drift into "component," "service," "API," or "boundary." Full definitions in [LANGUAGE.md](LANGUAGE.md).
+모든 제안에서 이 용어를 정확하게 사용하십시오. 일관된 언어가 핵심입니다. "구성 요소", "서비스", "API" 또는 "경계"에 얽매이지 마세요. [LANGUAGE.md](LANGUAGE.md)의 전체 정의.
 
-- **Module** — anything with an interface and an implementation (function, class, package, slice).
-- **Interface** — everything a caller must know to use the module: types, invariants, error modes, ordering, config. Not just the type signature.
-- **Implementation** — the code inside.
-- **Depth** — leverage at the interface: a lot of behaviour behind a small interface. **Deep** = high leverage. **Shallow** = interface nearly as complex as the implementation.
-- **Seam** — where an interface lives; a place behaviour can be altered without editing in place. (Use this, not "boundary.")
-- **Adapter** — a concrete thing satisfying an interface at a seam.
-- **Leverage** — what callers get from depth.
-- **Locality** — what maintainers get from depth: change, bugs, knowledge concentrated in one place.
+- **모듈** — 인터페이스와 구현(함수, 클래스, 패키지, 슬라이스)이 있는 모든 것.
+- **인터페이스** — 호출자가 모듈을 사용하기 위해 알아야 하는 모든 것: 유형, 불변, 오류 모드, 순서, 구성. 유형 서명만이 아닙니다.
+- **구현** — 내부 코드.
+- **심도** — 인터페이스 활용: 작은 인터페이스 뒤에 있는 많은 동작. **깊은** = 높은 레버리지. **얕음** = 구현만큼 복잡한 인터페이스.
+- **Seam** — 인터페이스가 존재하는 곳입니다. 장소 동작은 장소를 편집하지 않고도 변경할 수 있습니다. ("경계"가 아닌 이것을 사용하십시오.)
+- **어댑터** — 솔기 부분에서 인터페이스를 만족시키는 구체적인 것입니다.
+- **활용** — 호출자가 심층에서 얻는 것.
+- **지역성** — 유지관리자가 심층적으로 얻는 것: 변경, 버그, 지식이 한 곳에 집중되어 있습니다.
 
-Key principles (see [LANGUAGE.md](LANGUAGE.md) for the full list):
+주요 원칙(전체 목록은 [LANGUAGE.md](LANGUAGE.md) 참조):
 
-- **Deletion test**: imagine deleting the module. If complexity vanishes, it was a pass-through. If complexity reappears across N callers, it was earning its keep.
-- **The interface is the test surface.**
-- **One adapter = hypothetical seam. Two adapters = real seam.**
+- **삭제 테스트**: 모듈을 삭제한다고 상상해 보세요. 복잡성이 사라지면 통과였습니다. N 호출자 전체에 복잡성이 다시 나타나면 계속해서 유지되는 것입니다.
+- **인터페이스는 테스트 표면입니다.**
+- **어댑터 1개 = 가상 솔기. 어댑터 2개 = 실제 솔기.**
 
-This skill is _informed_ by the project's domain model — `CONTEXT.md` and any `docs/adr/`. The domain language gives names to good seams; ADRs record decisions the skill should not re-litigate. See [CONTEXT-FORMAT.md](../domain-model/CONTEXT-FORMAT.md) and [ADR-FORMAT.md](../domain-model/ADR-FORMAT.md).
+이 기술은 프로젝트의 도메인 모델(`CONTEXT.md` 및 `docs/adr/`)에 의해 _정보를 받습니다_. 도메인 언어는 좋은 이음새에 이름을 부여합니다. ADR은 해당 기술이 재소송을 제기해서는 안 되는 결정을 기록합니다. [CONTEXT-FORMAT.md](../domain-model/CONTEXT-FORMAT.md) 및 [ADR-FORMAT.md](../domain-model/ADR-FORMAT.md)을(를) 참조하세요.
 
-## Process
+## 프로세스
 
-### 1. Explore
+### 1. 탐색
 
-Read existing documentation first:
+기존 문서를 먼저 읽으십시오.
 
-- `CONTEXT.md` (or `CONTEXT-MAP.md` + each `CONTEXT.md` in a multi-context repo)
-- Relevant ADRs in `docs/adr/` (and any context-scoped `docs/adr/` directories)
+- `CONTEXT.md`(또는 다중 컨텍스트 레포지토리의 `CONTEXT-MAP.md` + 각 `CONTEXT.md`)
+- `docs/adr/`(및 컨텍스트 범위의 `docs/adr/` 디렉터리)의 관련 ADR
 
-If any of these files don't exist, proceed silently — don't flag their absence or suggest creating them upfront.
+이러한 파일 중 하나라도 존재하지 않는 경우 조용히 진행하십시오. 파일이 없다고 표시하거나 미리 파일 생성을 제안하지 마십시오.
 
-Then use the Agent tool with `subagent_type=Explore` to walk the codebase. Don't follow rigid heuristics — explore organically and note where you experience friction:
+그런 다음 `subagent_type=Explore`과 함께 에이전트 도구를 사용하여 코드베이스를 살펴보세요. 엄격한 경험적 방법을 따르지 마십시오. 유기적으로 탐색하고 마찰이 발생하는 위치를 기록하십시오.
 
-- Where does understanding one concept require bouncing between many small modules?
-- Where are modules **shallow** — interface nearly as complex as the implementation?
-- Where have pure functions been extracted just for testability, but the real bugs hide in how they're called (no **locality**)?
-- Where do tightly-coupled modules leak across their seams?
-- Which parts of the codebase are untested, or hard to test through their current interface?
+- 하나의 개념을 이해하려면 여러 작은 모듈 사이를 이동해야 하는 경우가 어디입니까?
+- 모듈 **shallow**(인터페이스는 구현만큼 복잡함)은 어디에 있습니까?
+- 단지 테스트 용이성을 위해 순수 함수를 추출한 곳은 어디입니까? 실제 버그는 호출 방식(**locality** 없음)에 숨겨져 있습니까?
+- 단단히 결합된 모듈은 이음새에서 어디에서 누출이 발생합니까?
+- 코드베이스의 어떤 부분이 테스트되지 않았거나 현재 인터페이스를 통해 테스트하기 어렵습니까?
 
-Apply the **deletion test** to anything you suspect is shallow: would deleting it concentrate complexity, or just move it? A "yes, concentrates" is the signal you want.
+얕은 것으로 의심되는 항목에 **삭제 테스트**를 적용하세요. 삭제하면 복잡성이 집중될까요, 아니면 그냥 이동할까요? "예, 집중합니다"는 당신이 원하는 신호입니다.
 
-### 2. Present candidates
+### 2. 후보자 발표
 
-Present a numbered list of deepening opportunities. For each candidate:
+심화 기회의 번호가 매겨진 목록을 제시하십시오. 각 후보자에 대해:
 
-- **Files** — which files/modules are involved
-- **Problem** — why the current architecture is causing friction
-- **Solution** — plain English description of what would change
-- **Benefits** — explained in terms of locality and leverage, and also in how tests would improve
+- **파일** — 관련된 파일/모듈
+- **문제** — 현재 아키텍처가 마찰을 일으키는 이유
+- **해결책** — 변경 사항에 대한 일반 영어 설명
+- **이점** — 지역성 및 활용 측면에서 설명하고 테스트가 어떻게 개선되는지 설명합니다.
 
-**Use CONTEXT.md vocabulary for the domain, and [LANGUAGE.md](LANGUAGE.md) vocabulary for the architecture.** If `CONTEXT.md` defines "Order," talk about "the Order intake module" — not "the FooBarHandler," and not "the Order service."
+**도메인에는 CONTEXT.md 어휘를 사용하고 아키텍처에는 [LANGUAGE.md](LANGUAGE.md) 어휘를 사용하십시오.** `CONTEXT.md`이 "주문"을 정의하는 경우 "FooBarHandler"나 "주문 서비스"가 아닌 "주문 접수 모듈"에 대해 이야기하십시오.
 
-**ADR conflicts**: if a candidate contradicts an existing ADR, only surface it when the friction is real enough to warrant revisiting the ADR. Mark it clearly (e.g. _"contradicts ADR-0007 — but worth reopening because…"_). Don't list every theoretical refactor an ADR forbids.
+**ADR 충돌**: 후보가 기존 ADR과 모순되는 경우 ADR을 다시 방문해야 할 정도로 마찰이 실제적인 경우에만 이를 표면화합니다. 명확하게 표시하세요(예: _"ADR-0007과 모순되지만, 다시 열 가치가 있는 이유는…"_). ADR이 금지하는 모든 이론적 리팩터링을 나열하지 마십시오.
 
-Do NOT propose interfaces yet. Ask the user: "Which of these would you like to explore?"
+아직 인터페이스를 제안하지 마세요. 사용자에게 다음 중 무엇을 살펴보고 싶으신가요?라고 질문하세요.
 
-### 3. Grilling loop
+### 3. 그릴링 루프
 
-Once the user picks a candidate, drop into a grilling conversation. Walk the design tree with them — constraints, dependencies, the shape of the deepened module, what sits behind the seam, what tests survive.
+사용자가 후보자를 선택하면 본격적인 대화에 참여하세요. 제약 조건, 종속성, 딥 모듈의 모양, 이음매 뒤에 있는 요소, 살아남는 테스트 등 디자인 트리를 살펴보세요.
 
-Side effects happen inline as decisions crystallize:
+결정이 구체화되면서 부작용이 인라인으로 발생합니다.
 
-- **Naming a deepened module after a concept not in `CONTEXT.md`?** Add the term to `CONTEXT.md` — same discipline as `/domain-model` (see [CONTEXT-FORMAT.md](../domain-model/CONTEXT-FORMAT.md)). Create the file lazily if it doesn't exist.
-- **Sharpening a fuzzy term during the conversation?** Update `CONTEXT.md` right there.
-- **User rejects the candidate with a load-bearing reason?** Offer an ADR, framed as: _"Want me to record this as an ADR so future architecture reviews don't re-suggest it?"_ Only offer when the reason would actually be needed by a future explorer to avoid re-suggesting the same thing — skip ephemeral reasons ("not worth it right now") and self-evident ones. See [ADR-FORMAT.md](../domain-model/ADR-FORMAT.md).
-- **Want to explore alternative interfaces for the deepened module?** See [INTERFACE-DESIGN.md](INTERFACE-DESIGN.md).
+- **`CONTEXT.md`에 없는 개념을 따라 심화 모듈의 이름을 지정하시겠습니까?** `CONTEXT.md`에 용어를 추가합니다. — `/domain-model`과 동일한 분야입니다([CONTEXT-FORMAT.md](../domain-model/CONTEXT-FORMAT.md) 참조). 파일이 없으면 천천히 생성하십시오.
+- **대화 중에 모호한 용어를 다듬고 싶으신가요?** 바로 거기에서 `CONTEXT.md`을(를) 업데이트하세요.
+- **사용자가 부담스러운 이유로 후보를 거부합니까?** 다음과 같은 프레임으로 ADR을 제공합니다: _"향후 아키텍처 검토에서 다시 제안하지 않도록 이것을 ADR로 기록하시겠습니까?"_ 동일한 것을 다시 제안하는 것을 피하기 위해 미래의 탐험가가 실제로 그 이유를 필요로 하는 경우에만 제안하십시오. 일시적인 이유("지금은 그럴 가치가 없음")와 자명한 이유는 건너뛰십시오. [ADR-FORMAT.md](../domain-model/ADR-FORMAT.md)을(를) 참조하세요.
+- **심화 모듈에 대한 대체 인터페이스를 탐색하고 싶으십니까?** [INTERFACE-DESIGN.md](INTERFACE-DESIGN.md)을(를) 참조하세요.

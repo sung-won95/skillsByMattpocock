@@ -1,33 +1,33 @@
 ---
 name: migrate-to-shoehorn
-description: Migrate test files from `as` type assertions to @total-typescript/shoehorn. Use when user mentions shoehorn, wants to replace `as` in tests, or needs partial test data.
+description: `as` 타입 단언의 테스트 파일을 @total-typescript/shoehorn으로 마이그레이션합니다. 사용자가 shoehorn을 언급하거나, 테스트에서 `as`을(를) 교체하려고 하거나, 부분 테스트 데이터가 필요한 경우에 사용하세요.
 ---
 
-# Migrate to Shoehorn
+# 슈혼(Shoehorn)으로 마이그레이션
 
-## Why shoehorn?
+## 왜 shoehorn인가?
 
-`shoehorn` lets you pass partial data in tests while keeping TypeScript happy. It replaces `as` assertions with type-safe alternatives.
+`shoehorn`을 사용하면 TypeScript를 만족스럽게 유지하면서 테스트에서 부분 데이터를 전달할 수 있습니다. `as` 어설션을 유형이 안전한 대안으로 대체합니다.
 
-**Test code only.** Never use shoehorn in production code.
+**테스트 코드만 해당.** 프로덕션 코드에서는 shoehorn을 사용하지 마세요.
 
-Problems with `as` in tests:
+테스트에서 `as` 관련 문제:
 
-- Trained not to use it
-- Must manually specify target type
-- Double-as (`as unknown as Type`) for intentionally wrong data
+- 그것을 사용하지 않도록 훈련
+- 대상 유형을 수동으로 지정해야 합니다.
+- 의도적으로 잘못된 데이터에 대한 이중화(`as unknown as Type`)
 
-## Install
+## 설치
 
 ```bash
 npm i @total-typescript/shoehorn
 ```
 
-## Migration patterns
+## 마이그레이션 패턴
 
-### Large objects with few needed properties
+### 필요한 속성이 거의 없는 대형 객체
 
-Before:
+이전:
 
 ```ts
 type Request = {
@@ -48,7 +48,7 @@ it("gets user by id", () => {
 });
 ```
 
-After:
+이후:
 
 ```ts
 import { fromPartial } from "@total-typescript/shoehorn";
@@ -64,13 +64,13 @@ it("gets user by id", () => {
 
 ### `as Type` → `fromPartial()`
 
-Before:
+이전:
 
 ```ts
 getUser({ body: { id: "123" } } as Request);
 ```
 
-After:
+이후:
 
 ```ts
 import { fromPartial } from "@total-typescript/shoehorn";
@@ -80,13 +80,13 @@ getUser(fromPartial({ body: { id: "123" } }));
 
 ### `as unknown as Type` → `fromAny()`
 
-Before:
+이전:
 
 ```ts
 getUser({ body: { id: 123 } } as unknown as Request); // wrong type on purpose
 ```
 
-After:
+이후:
 
 ```ts
 import { fromAny } from "@total-typescript/shoehorn";
@@ -94,25 +94,25 @@ import { fromAny } from "@total-typescript/shoehorn";
 getUser(fromAny({ body: { id: 123 } }));
 ```
 
-## When to use each
+## 각각을 사용하는 경우
 
-| Function        | Use case                                           |
+| 기능        | 사용 사례                                           |
 | --------------- | -------------------------------------------------- |
-| `fromPartial()` | Pass partial data that still type-checks           |
-| `fromAny()`     | Pass intentionally wrong data (keeps autocomplete) |
-| `fromExact()`   | Force full object (swap with fromPartial later)    |
+| `fromPartial()` | 여전히 유형 확인을 수행하는 부분 데이터 전달           |
+| `fromAny()`     | 의도적으로 잘못된 데이터 전달(자동 완성 유지) |
+| `fromExact()`   | 전체 객체 강제(나중에 fromPartial로 교체)    |
 
-## Workflow
+## 작업흐름
 
-1. **Gather requirements** - ask user:
-   - What test files have `as` assertions causing problems?
-   - Are they dealing with large objects where only some properties matter?
-   - Do they need to pass intentionally wrong data for error testing?
+1. **요구사항 수집** - 사용자에게 질문:
+   - 문제를 일으키는 `as` 어설션이 있는 테스트 파일은 무엇입니까?
+   - 일부 속성만 중요한 대규모 개체를 다루고 있습니까?
+   - 오류 테스트를 위해 의도적으로 잘못된 데이터를 전달해야 합니까?
 
-2. **Install and migrate**:
-   - [ ] Install: `npm i @total-typescript/shoehorn`
-   - [ ] Find test files with `as` assertions: `grep -r " as [A-Z]" --include="*.test.ts" --include="*.spec.ts"`
-   - [ ] Replace `as Type` with `fromPartial()`
-   - [ ] Replace `as unknown as Type` with `fromAny()`
-   - [ ] Add imports from `@total-typescript/shoehorn`
-   - [ ] Run type check to verify
+2. **설치 및 마이그레이션**:
+   - [ ] 설치: `npm i @total-typescript/shoehorn`
+   - [ ] `as` 어설션이 포함된 테스트 파일 찾기: `grep -r " as [A-Z]" --include="*.test.ts" --include="*.spec.ts"`
+   - [ ] `as Type`을(를) `fromPartial()`(으)로 바꾸세요
+   - [ ] `as unknown as Type`을(를) `fromAny()`(으)로 바꾸세요
+   - [ ] `@total-typescript/shoehorn`에서 가져오기 추가
+   - [ ] 타입 검사를 실행하여 확인하세요.

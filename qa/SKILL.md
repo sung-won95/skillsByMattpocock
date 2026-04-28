@@ -1,58 +1,58 @@
 ---
 name: qa
-description: Interactive QA session where user reports bugs or issues conversationally, and the agent files GitHub issues. Explores the codebase in the background for context and domain language. Use when user wants to report bugs, do QA, file issues conversationally, or mentions "QA session".
+description: 사용자가 대화를 통해 버그나 이슈를 보고하고 에이전트가 GitHub 이슈를 제출하는 대화형 QA 세션입니다. 컨텍스트 및 도메인 언어에 대해 백그라운드에서 코드베이스를 탐색합니다. 사용자가 버그 신고, QA 수행, 대화 방식으로 문제 신고 또는 'QA 세션' 언급을 원할 때 사용합니다.
 ---
 
-# QA Session
+# QA 세션
 
-Run an interactive QA session. The user describes problems they're encountering. You clarify, explore the codebase for context, and file GitHub issues that are durable, user-focused, and use the project's domain language.
+대화형 QA 세션을 실행하세요. 사용자가 발생한 문제를 설명합니다. 명확하고 컨텍스트에 대한 코드베이스를 탐색하고 내구성 있고 사용자 중심적이며 프로젝트의 도메인 언어를 사용하는 GitHub 이슈를 제출합니다.
 
-## For each issue the user raises
+## 사용자가 제기한 각 문제에 대해
 
-### 1. Listen and lightly clarify
+### 1. 잘 듣고 가볍게 설명하기
 
-Let the user describe the problem in their own words. Ask **at most 2-3 short clarifying questions** focused on:
+사용자가 자신의 말로 문제를 설명하게 합니다. 다음에 중점을 두고 **최대 2~3개의 짧은 명확성 질문**을 물어보세요.
 
-- What they expected vs what actually happened
-- Steps to reproduce (if not obvious)
-- Whether it's consistent or intermittent
+- 그들이 예상했던 것 vs 실제로 일어난 일
+- 재현 단계(명확하지 않은 경우)
+- 일관성이 있든 간헐적이든
 
-Do NOT over-interview. If the description is clear enough to file, move on.
+과도한 인터뷰를 하지 마십시오. 설명이 제출하기에 충분히 명확하다면 계속 진행하세요.
 
-### 2. Explore the codebase in the background
+### 2. 백그라운드에서 코드베이스 탐색
 
-While talking to the user, kick off an Agent (subagent_type=Explore) in the background to understand the relevant area. The goal is NOT to find a fix — it's to:
+사용자와 대화하는 동안 관련 영역을 이해하기 위해 백그라운드에서 에이전트(subagent_type=Explore)를 시작합니다. 목표는 해결책을 찾는 것이 아니라 다음과 같습니다.
 
-- Learn the domain language used in that area (check UBIQUITOUS_LANGUAGE.md)
-- Understand what the feature is supposed to do
-- Identify the user-facing behavior boundary
+- 해당 영역에서 사용되는 도메인 언어를 알아보세요(UBIQUITOUS_LANGUAGE.md 확인).
+- 기능이 수행해야 하는 작업 이해
+- 사용자 대면 행동 경계 식별
 
-This context helps you write a better issue — but the issue itself should NOT reference specific files, line numbers, or internal implementation details.
+이 컨텍스트는 더 나은 이슈를 작성하는 데 도움이 됩니다. 하지만 이슈 자체가 특정 파일, 줄 번호 또는 내부 구현 세부 정보를 참조해서는 안 됩니다.
 
-### 3. Assess scope: single issue or breakdown?
+### 3. 평가 범위: 단일 문제인가 아니면 고장인가?
 
-Before filing, decide whether this is a **single issue** or needs to be **broken down** into multiple issues.
+제출하기 전에 이것이 **단일 문제**인지 아니면 여러 문제로 **분류**해야 하는지 결정하세요.
 
-Break down when:
+다음과 같은 경우에 분해하세요.
 
-- The fix spans multiple independent areas (e.g. "the form validation is wrong AND the success message is missing AND the redirect is broken")
-- There are clearly separable concerns that different people could work on in parallel
-- The user describes something that has multiple distinct failure modes or symptoms
+- 수정 사항은 여러 독립 영역에 걸쳐 있습니다(예: "양식 유효성 검사가 잘못되었고 성공 메시지가 누락되었으며 리디렉션이 중단되었습니다").
+- 서로 다른 사람들이 동시에 작업할 수 있는 명확하게 분리 가능한 문제가 있습니다.
+- 사용자가 여러 가지 뚜렷한 실패 모드 또는 증상이 있는 항목을 설명합니다.
 
-Keep as a single issue when:
+다음과 같은 경우 단일 문제로 유지합니다.
 
-- It's one behavior that's wrong in one place
-- The symptoms are all caused by the same root behavior
+- 한 곳에서 잘못된 행동이 하나 있는데
+- 증상은 모두 동일한 근본 행동으로 인해 발생합니다.
 
-### 4. File the GitHub issue(s)
+### 4. GitHub 이슈 제출
 
-Create issues with `gh issue create`. Do NOT ask the user to review first — just file and share URLs.
+`gh issue create`으로 문제를 생성하세요. 사용자에게 먼저 검토하도록 요청하지 마세요. URL을 제출하고 공유하세요.
 
-Issues must be **durable** — they should still make sense after major refactors. Write from the user's perspective.
+문제는 **durable**이어야 합니다. 주요 리팩터링 후에도 여전히 의미가 있어야 합니다. 사용자의 관점에서 작성하세요.
 
-#### For a single issue
+#### 단일 문제의 경우
 
-Use this template:
+다음 템플릿을 사용하세요.
 
 ```
 ## What happened
@@ -74,11 +74,11 @@ Use this template:
 [Any extra observations from the user or from codebase exploration that help frame the issue — e.g. "this only happens when using the Docker layer, not the filesystem layer" — use domain language but don't cite files]
 ```
 
-#### For a breakdown (multiple issues)
+#### 고장의 경우(여러 문제)
 
-Create issues in dependency order (blockers first) so you can reference real issue numbers.
+실제 이슈 번호를 참조할 수 있도록 종속성 순서(차단 요소부터)에 따라 문제를 생성하세요.
 
-Use this template for each sub-issue:
+각 하위 문제에 대해 이 템플릿을 사용하세요.
 
 ```
 ## Parent issue
@@ -108,23 +108,23 @@ Or "None — can start immediately" if no blockers.
 [Any extra observations relevant to this slice]
 ```
 
-When creating a breakdown:
+분류를 생성할 때:
 
-- **Prefer many thin issues over few thick ones** — each should be independently fixable and verifiable
-- **Mark blocking relationships honestly** — if issue B genuinely can't be tested until issue A is fixed, say so. If they're independent, mark both as "None — can start immediately"
-- **Create issues in dependency order** so you can reference real issue numbers in "Blocked by"
-- **Maximize parallelism** — the goal is that multiple people (or agents) can grab different issues simultaneously
+- **몇 가지 두꺼운 문제보다 얇은 문제가 여러 개 선호됨** - 각 문제는 독립적으로 수정 및 검증 가능해야 합니다.
+- **차단 관계를 솔직하게 표시** — 문제 A가 수정될 때까지 문제 B를 실제로 테스트할 수 없는 경우 그렇다고 말합니다. 독립적인 경우 둘 다 "없음 — 즉시 시작할 수 있음"으로 표시합니다.
+- **종속성 순서에 따라 문제를 생성**하면 '차단 대상'에서 실제 이슈 번호를 참조할 수 있습니다.
+- **병렬성 최대화** — 목표는 여러 사람(또는 에이전트)이 동시에 다양한 이슈를 해결할 수 있도록 하는 것입니다.
 
-#### Rules for all issue bodies
+#### 모든 이슈 기관에 대한 규칙
 
-- **No file paths or line numbers** — these go stale
-- **Use the project's domain language** (check UBIQUITOUS_LANGUAGE.md if it exists)
-- **Describe behaviors, not code** — "the sync service fails to apply the patch" not "applyPatch() throws on line 42"
-- **Reproduction steps are mandatory** — if you can't determine them, ask the user
-- **Keep it concise** — a developer should be able to read the issue in 30 seconds
+- **파일 경로나 줄 번호 없음** - 오래되었습니다.
+- **프로젝트의 도메인 언어를 사용하세요** (UBIQUITOUS_LANGUAGE.md가 있으면 확인하세요)
+- **코드가 아닌 동작 설명** — "applyPatch()가 42행에서 발생"이 아니라 "동기화 서비스가 패치를 적용하지 못했습니다."
+- **재현 단계는 필수입니다** — 이를 결정할 수 없는 경우 사용자에게 문의하세요.
+- **간결하게 유지하세요** — 개발자는 30초 안에 문제를 읽을 수 있어야 합니다.
 
-After filing, print all issue URLs (with blocking relationships summarized) and ask: "Next issue, or are we done?"
+제출 후 모든 문제 URL(차단 관계 요약 포함)을 인쇄하고 "다음 문제입니까, 아니면 끝났습니까?"라고 질문합니다.
 
-### 5. Continue the session
+### 5. 세션을 계속하세요
 
-Keep going until the user says they're done. Each issue is independent — don't batch them.
+사용자가 완료되었다고 말할 때까지 계속 진행하세요. 각 이슈는 독립적이므로 일괄 처리하지 마세요.

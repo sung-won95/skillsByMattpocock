@@ -1,72 +1,72 @@
 ---
 name: to-prd
-description: Turn the current conversation context into a PRD and submit it as a GitHub issue. Use when user wants to create a PRD from the current context.
+description: 현재 대화 컨텍스트를 PRD로 변환하고 GitHub 이슈로 제출하세요. 사용자가 현재 컨텍스트에서 PRD를 생성하려고 할 때 사용합니다.
 ---
 
-This skill takes the current conversation context and codebase understanding and produces a PRD. Do NOT interview the user — just synthesize what you already know.
+이 기술은 현재 대화 컨텍스트와 코드베이스 이해를 바탕으로 PRD를 생성합니다. 사용자를 인터뷰하지 마십시오. 이미 알고 있는 내용을 종합하십시오.
 
-## Process
+## 프로세스
 
-1. Explore the repo to understand the current state of the codebase, if you haven't already.
+1. 아직 이해하지 못했다면 리포지토리를 탐색하여 코드베이스의 현재 상태를 이해하세요.
 
-2. Sketch out the major modules you will need to build or modify to complete the implementation. Actively look for opportunities to extract deep modules that can be tested in isolation.
+2. 구현을 완료하기 위해 구축하거나 수정해야 하는 주요 모듈을 스케치합니다. 별도로 테스트할 수 있는 딥 모듈을 추출할 수 있는 기회를 적극적으로 찾으십시오.
 
-A deep module (as opposed to a shallow module) is one which encapsulates a lot of functionality in a simple, testable interface which rarely changes.
+섈로우 모듈과 반대되는 딥 모듈은 거의 변경되지 않는 간단하고 테스트 가능한 인터페이스에 많은 기능을 캡슐화하는 모듈입니다.
 
-Check with the user that these modules match their expectations. Check with the user which modules they want tests written for.
+이러한 모듈이 기대와 일치하는지 사용자에게 확인하세요. 테스트를 작성하려는 모듈을 사용자에게 확인하십시오.
 
-3. Write the PRD using the template below and submit it as a GitHub issue.
+3. 아래 템플릿을 사용하여 PRD를 작성하고 GitHub 이슈로 제출하세요.
 
 <prd-template>
 
-## Problem Statement
+## 문제 설명
 
-The problem that the user is facing, from the user's perspective.
+사용자 관점에서 본 사용자가 직면한 문제입니다.
 
-## Solution
+## 솔루션
 
-The solution to the problem, from the user's perspective.
+사용자 관점에서 문제를 해결하는 방법입니다.
 
-## User Stories
+## 사용자 스토리
 
-A LONG, numbered list of user stories. Each user story should be in the format of:
+번호가 매겨진 긴 사용자 스토리 목록입니다. 각 사용자 스토리는 다음 형식이어야 합니다.
 
-1. As an <actor>, I want a <feature>, so that <benefit>
+1. <배우>로서 <특징>을 원해서 <혜택>이
 
 <user-story-example>
-1. As a mobile bank customer, I want to see balance on my accounts, so that I can make better informed decisions about my spending
+1. 모바일 은행 고객으로서 내 계좌의 잔액을 확인하여 지출에 대해 더 나은 정보를 바탕으로 결정을 내리고 싶습니다.
 </user-story-example>
 
-This list of user stories should be extremely extensive and cover all aspects of the feature.
+이 사용자 스토리 목록은 매우 광범위해야 하며 기능의 모든 측면을 다루어야 합니다.
 
-## Implementation Decisions
+## 구현 결정
 
-A list of implementation decisions that were made. This can include:
+구현 결정이 내려진 목록입니다. 여기에는 다음이 포함될 수 있습니다.
 
-- The modules that will be built/modified
-- The interfaces of those modules that will be modified
-- Technical clarifications from the developer
-- Architectural decisions
-- Schema changes
-- API contracts
-- Specific interactions
+- 빌드/수정될 모듈
+- 수정될 모듈의 인터페이스
+- 개발자의 기술 설명
+- 아키텍처 결정
+- 스키마 변경
+- API 계약
+- 특정 상호작용
 
-Do NOT include specific file paths or code snippets. They may end up being outdated very quickly.
+특정 파일 경로나 코드 조각을 포함하지 마세요. 매우 빨리 구식이 될 수 있습니다.
 
-## Testing Decisions
+## 테스트 결정
 
-A list of testing decisions that were made. Include:
+내려진 테스트 결정 목록입니다. 포함:
 
-- A description of what makes a good test (only test external behavior, not implementation details)
-- Which modules will be tested
-- Prior art for the tests (i.e. similar types of tests in the codebase)
+- 좋은 테스트를 만드는 방법에 대한 설명(구현 세부 사항이 아닌 외부 동작만 테스트)
+- 테스트할 모듈
+- 테스트에 대한 선행 기술(즉, 코드베이스의 유사한 유형의 테스트)
 
-## Out of Scope
+## 범위를 벗어남
 
-A description of the things that are out of scope for this PRD.
+이 PRD의 범위를 벗어나는 항목에 대한 설명입니다.
 
-## Further Notes
+## 추가 참고 사항
 
-Any further notes about the feature.
+기능에 대한 추가 참고 사항입니다.
 
 </prd-template>

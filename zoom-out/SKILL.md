@@ -1,7 +1,7 @@
 ---
 name: zoom-out
-description: Tell the agent to zoom out and give broader context or a higher-level perspective. Use when you're unfamiliar with a section of code or need to understand how it fits into the bigger picture.
+description: 축소하여 더 넓은 맥락이나 더 높은 수준의 관점을 제공하도록 에이전트에게 지시합니다. 코드 섹션에 익숙하지 않거나 코드가 더 큰 그림에 어떻게 적용되는지 이해해야 할 때 사용하세요.
 disable-model-invocation: true
 ---
 
-I don't know this area of code well. Go up a layer of abstraction. Give me a map of all the relevant modules and callers.
+저는 이 코드 영역을 잘 모릅니다. 추상화 계층을 올라갑니다. 모든 관련 모듈과 호출자의 지도를 제공해주세요.
